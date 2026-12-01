@@ -1,5 +1,86 @@
 [
   {
+    "id": "scira",
+    "title": "SCIRA: Pair-Free Defense Against Indirect Prompt Injection",
+    "year": 2027,
+    "venue": "AAAI 2027",
+    "venueGroup": "AAAI",
+    "kind": "conference",
+    "status": "accepted",
+    "authors": [
+      {
+        "name": "Haoyi Yang",
+        "coFirst": false,
+        "first": true
+      },
+      {
+        "name": "Salem Lahlou",
+        "coFirst": false,
+        "first": false
+      },
+      {
+        "name": "Kshitij Mishra",
+        "coFirst": false,
+        "first": false
+      },
+      {
+        "name": "Nils Lukas",
+        "coFirst": false,
+        "first": false
+      }
+    ],
+    "url": null,
+    "code": null
+  },
+  {
+    "id": "orbitselect",
+    "title": "OrbitSelect: Robust Data Selection over Prompt-Equivalence Orbits for Reinforcement Learning with Verifiable Rewards",
+    "year": 2027,
+    "venue": "AAAI 2027",
+    "venueGroup": "AAAI",
+    "kind": "conference",
+    "status": "accepted",
+    "authors": [
+      {
+        "name": "Haoyi Yang",
+        "coFirst": false,
+        "first": true
+      },
+      {
+        "name": "Yiwei Wang",
+        "coFirst": false,
+        "first": false
+      },
+      {
+        "name": "Jiayuan Di",
+        "coFirst": false,
+        "first": false
+      },
+      {
+        "name": "Dan Wu",
+        "coFirst": false,
+        "first": false
+      },
+      {
+        "name": "Jiaqi Ge",
+        "coFirst": false,
+        "first": false
+      },
+      {
+        "name": "Kshitij Mishra",
+        "coFirst": false,
+        "first": false
+      },
+      {
+        "name": "Salem Lahlou",
+        "coFirst": false,
+        "first": false
+      }
+    ],
+    "url": null,
+    "code": null
+  },
+  {
     "id": "probe",
     "title": "PROBE: Learning to Audit Policy Compliance in Tool-Using LLM Agents",
     "year": 2026,
