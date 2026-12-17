@@ -1,5 +1,66 @@
 [
   {
+    "id": "selection-not-learning",
+    "title": "Selection Is Not Learning: Choosing Model Futures",
+    "year": 2027,
+    "venue": "ICLR 2027",
+    "venueGroup": "ICLR",
+    "kind": "conference",
+    "status": "accepted",
+    "authors": [
+      {
+        "name": "Haoyi Yang",
+        "coFirst": true,
+        "first": true
+      },
+      {
+        "name": "Kshitij Mishra",
+        "coFirst": true,
+        "first": false
+      },
+      {
+        "name": "Nils Lukas",
+        "coFirst": false,
+        "first": false
+      },
+      {
+        "name": "Salem Lahlou",
+        "coFirst": false,
+        "first": false
+      }
+    ],
+    "url": "https://openreview.net/forum?id=5knFvL6BUv",
+    "code": null
+  },
+  {
+    "id": "shiftwm",
+    "title": "ShiftWM: World Models that Move What They Saw",
+    "year": 2027,
+    "venue": "ICLR 2027",
+    "venueGroup": "ICLR",
+    "kind": "conference",
+    "status": "accepted",
+    "authors": [
+      {
+        "name": "Abhijit Das",
+        "coFirst": false,
+        "first": true
+      },
+      {
+        "name": "Kshitij Mishra",
+        "coFirst": false,
+        "first": false
+      },
+      {
+        "name": "Imran Razzak",
+        "coFirst": false,
+        "first": false
+      }
+    ],
+    "url": "https://openreview.net/forum?id=xsYoBJWWJo",
+    "code": null
+  },
+  {
     "id": "scira",
     "title": "SCIRA: Pair-Free Defense Against Indirect Prompt Injection",
     "year": 2027,

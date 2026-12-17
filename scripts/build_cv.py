@@ -22,7 +22,7 @@ CV = ROOT / 'cv'
 PDF = ROOT / 'assets/Kshitij_Mishra_CV.pdf'
 # Conference entries on the first Conference Publications page (page 2); the rest
 # follow under "Conference Publications (continued)". Lower it if page 2 overflows.
-CONFERENCE_FIRST_PAGE = 12
+CONFERENCE_FIRST_PAGE = 14
 SPECIAL = {'&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#', '_': r'\_', '{': r'\{', '}': r'\}',
            '~': r'\textasciitilde{}', '^': r'\textasciicircum{}', '\\': r'\textbackslash{}',
            '²': r'\textsuperscript{2}', '–': '--', '—': '---'}
