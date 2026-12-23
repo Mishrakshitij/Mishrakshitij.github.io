@@ -49,8 +49,6 @@ def render(pub):
             venue += ', ' + tex(pub['metadata'])
     else:
         label, venue = tex(pub['venue']), ''
-    if pub['status'] == 'accepted':
-        label += r'\par\textcolor{Soft}{to appear}'
     links = [r'\resource{' + link(pub[key]) + '}{' + text + '}' for key, text in (('url', 'Paper'), ('code', 'Code')) if pub.get(key)]
     return r'\publication{' + label + '}{' + title + '}{' + authors(pub) + '}{' + venue + '}{' + r'\enspace '.join(links) + '}\n'
 
