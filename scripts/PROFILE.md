@@ -2,7 +2,8 @@
 
 The home page is `index.html`. Its parts, from top to bottom:
 
-- **Introduction**: name, role and one-line statement in `intro-head`, the paragraphs in `intro-text`, and the
+- **Introduction**: the one-line statement, which is the page's main heading, and the role in `intro-head` (the name is only
+  in the menu bar); the paragraphs in `intro-text`, and the
   photo, emails and profiles in `intro-side`.
 - **Research**: the CAST figure and one block per aim (`aim-c`, `aim-a`, `aim-s`, `aim-t`), each with a sentence and
   papers linked by their id in `data/publications.json`. Below them, "Questions I work on now" and "Where this is going".

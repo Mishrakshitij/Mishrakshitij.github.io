@@ -38,7 +38,7 @@ button,input,select{font:inherit;color:inherit}
 /* ---------- Header ---------- */
 .site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;gap:20px 32px;min-height:70px}
-.wordmark{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.wordmark{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
 #site-nav{margin-left:auto;display:flex;gap:30px}
 #site-nav a{color:var(--text);text-decoration:none;font-size:17px;font-weight:500;padding:22px 0 20px;border-bottom:3px solid transparent}
 #site-nav a:hover{color:var(--blue)}
@@ -58,7 +58,8 @@ button,input,select{font:inherit;color:inherit}
 .intro-head{grid-area:head}
 .intro-text{grid-area:text;margin-top:24px;font-size:19px}
 .intro-side{grid-area:side}
-.role{margin-top:10px;font-size:20px;color:var(--soft)}
+.intro h1{font-size:clamp(30px,3.7vw,42px);line-height:1.18}
+.role{margin-top:14px;font-size:20px;color:var(--soft)}
 .statement{margin-top:26px;font-family:var(--serif);font-size:clamp(23px,2.7vw,30px);line-height:1.34;color:var(--ink);text-wrap:balance}
 .intro-text p+p{margin-top:15px}
 .intro-text p{max-width:70ch}
