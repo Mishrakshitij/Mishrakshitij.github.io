@@ -54,23 +54,29 @@ button,input,select{font:inherit;color:inherit}
 }
 
 /* ---------- Home: introduction ---------- */
-.intro{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:'head side' 'text side';grid-template-rows:auto 1fr;column-gap:72px;padding-block:clamp(40px,6vw,74px) clamp(48px,6vw,80px)}
-.intro-head{grid-area:head}
-.intro-text{grid-area:text;margin-top:24px;font-size:19px}
-.intro-side{grid-area:side}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 334px;grid-template-areas:'head photo' 'text cv';gap:30px 58px;padding-block:clamp(40px,5.5vw,66px) clamp(46px,6vw,74px)}
+.intro-head{grid-area:head;align-self:center}
 .intro h1{font-size:clamp(30px,3.7vw,42px);line-height:1.18}
-.role{margin-top:14px;font-size:20px;color:var(--soft)}
-.statement{margin-top:26px;font-family:var(--serif);font-size:clamp(23px,2.7vw,30px);line-height:1.34;color:var(--ink);text-wrap:balance}
-.intro-text p+p{margin-top:15px}
+.role{margin-top:12px;font-size:20px;color:var(--soft)}
+.contact{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:10px;font-size:17px}
+.intro-photo{grid-area:photo;display:block;width:196px;height:196px;object-fit:cover;object-position:50% 12%;border-radius:4px}
+.intro-text{grid-area:text;font-size:19px}
 .intro-text p{max-width:70ch}
-.intro-side img{display:block;width:100%;height:auto;border-radius:4px}
-.intro-side dl{margin-top:22px;font-size:17px;line-height:1.5}
-.intro-side dt{font-weight:650;color:var(--ink)}
-.intro-side dd+dt{margin-top:14px}
-@media (max-width:860px){
-  .intro{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'side' 'text';grid-template-rows:none}
-  .intro-side{display:grid;grid-template-columns:138px minmax(0,1fr);gap:22px;align-items:center;margin-top:28px}
-  .intro-side dl{margin-top:0;font-size:16px}
+.intro-text p+p{margin-top:15px}
+.intro-cv{grid-area:cv}
+.intro-cv h2{font-size:21px;letter-spacing:0}
+.intro-cv h2+ul{margin-top:12px}
+.intro-cv ul+h2{margin-top:28px}
+.intro-cv ul{display:grid;gap:11px}
+.intro-cv li{font-size:16.5px;line-height:1.4}
+.intro-cv strong{display:block}
+.intro-cv span{display:flex;justify-content:space-between;gap:12px}
+.intro-cv time{color:var(--soft);white-space:nowrap}
+.statement{font-family:var(--serif);line-height:1.34;color:var(--ink);text-wrap:balance}  /* the share image */
+@media (max-width:900px){
+  .intro{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'photo' 'text' 'cv';gap:24px}
+  .intro-photo{width:150px;height:150px}
+  .intro-cv{margin-top:14px;max-width:440px}
 }
 
 /* ---------- Home: research ---------- */
@@ -113,7 +119,7 @@ button,input,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:no-preference){.cast.is-seen .cast-signals path{animation:signal 1.5s ease-in-out calc(.3s + var(--i)*.8s) both}}
 @keyframes signal{0%{stroke-dashoffset:9;opacity:0}12%,86%{opacity:1}to{stroke-dashoffset:-100;opacity:0}}
 
-/* ---------- Home: papers, background, quote ---------- */
+/* ---------- Home: papers, quote ---------- */
 .home-section{padding-block:clamp(46px,6vw,74px)}
 .home-section+.home-section{border-top:1px solid var(--line)}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
@@ -129,12 +135,6 @@ button,input,select{font:inherit;color:inherit}
 .paper-links,.archive-links{display:flex;gap:20px;margin-top:6px;font-weight:600;font-size:17px}
 .paper-note{margin-top:12px;color:var(--soft);font-size:16px}
 @media (max-width:680px){.papers li{grid-template-columns:minmax(0,1fr)}}
-.background{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px}
-.background h2{font-size:27px}
-.background ul{margin-top:16px;display:grid;gap:15px}
-.background li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;line-height:1.45}
-.background li>:first-child{color:var(--soft)}
-@media (max-width:760px){.background{grid-template-columns:1fr}.background li{grid-template-columns:116px minmax(0,1fr)}}
 .quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:30px 56px;align-items:center}
 .quote p:first-child{font-family:'Tiro Devanagari Sanskrit',serif;font-size:clamp(23px,2.4vw,27px);line-height:1.55;color:var(--ink)}
 .quote p+p{margin-top:8px;max-width:58ch}
