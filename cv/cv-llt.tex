@@ -1,8 +1,6 @@
-% Kshitij Mishra's academic CV, edited from the supplied CurVe project.
-% Original theme/template: LianTze Lim, 23 October 2022.
-% Compiler: XeLaTeX. Main document: cv-llt.tex.
-% No photograph is loaded. The full CV includes a clearly separate pending-work page.
-\documentclass[a4paper,skipsamekey,11pt,english]{curve}
+% Kshitij Mishra's academic CV. Compiler: XeLaTeX or Tectonic. Main document of the public edition: cv-public.tex.
+% It grew out of a CurVe template by LianTze Lim. The layout is in settings.sty.
+\documentclass[a4paper,10pt]{article}
 \usepackage{settings}
 \newif\ifpubliccv
 \ifdefined\PUBLICCV\publiccvtrue\else\publiccvfalse\fi
@@ -11,15 +9,13 @@
 \input{profile}
 \input{employment}
 \input{education}
+\input{misc}
 \input{publications}
-\newpage
 \input{patent}
 \input{systems}
 \input{teaching}
 \input{service}
-\input{misc}
 \input{skills}
-\input{training}
 \ifpubliccv\else
   \newpage
   \input{manuscripts}

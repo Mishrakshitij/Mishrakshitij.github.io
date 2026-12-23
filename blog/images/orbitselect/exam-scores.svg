@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 332">
+  <text x="0" y="20" font-size="18" font-weight="600" fill="#11213b">Exam score: percent of 500 new problems solved</text>
+  <text x="0" y="67" font-size="19" font-weight="600" fill="#11213b">Before practice</text>
+  <text x="0" y="89" font-size="18" fill="#56667e">0 problems</text>
+  <path d="M292 56H502.9a4 4 0 0 1 4 4V80a4 4 0 0 1 -4 4H292Z" fill="#a8c0df"/>
+  <text x="304" y="76.5" font-size="19" font-weight="600" fill="#11213b">30.7</text>
+  <text x="0" y="125" font-size="19" font-weight="600" fill="#11213b">14 problems</text>
+  <text x="0" y="147" font-size="18" fill="#56667e">picked at random</text>
+  <path d="M292 114H633.8a4 4 0 0 1 4 4V138a4 4 0 0 1 -4 4H292Z" fill="#a8c0df"/>
+  <text x="304" y="134.5" font-size="19" font-weight="600" fill="#11213b">49.4</text>
+  <text x="0" y="183" font-size="19" font-weight="600" fill="#11213b">14 problems</text>
+  <text x="0" y="205" font-size="18" fill="#56667e">picked by SHIFT, an earlier method</text>
+  <path d="M292 172H691.2a4 4 0 0 1 4 4V196a4 4 0 0 1 -4 4H292Z" fill="#a8c0df"/>
+  <text x="304" y="192.5" font-size="19" font-weight="600" fill="#11213b">57.6</text>
+  <text x="0" y="241" font-size="19" font-weight="600" fill="#11213b">14 problems</text>
+  <text x="0" y="263" font-size="18" fill="#56667e">picked by our method</text>
+  <path d="M292 230H732.5a4 4 0 0 1 4 4V254a4 4 0 0 1 -4 4H292Z" fill="#1d5aa6"/>
+  <text x="304" y="250.5" font-size="19" font-weight="600" fill="#ffffff">63.5</text>
+  <text x="0" y="299" font-size="19" font-weight="600" fill="#11213b">350 problems</text>
+  <text x="0" y="321" font-size="18" fill="#56667e">all of them, 25 times the practice</text>
+  <path d="M292 288H748.6a4 4 0 0 1 4 4V312a4 4 0 0 1 -4 4H292Z" fill="#a8c0df"/>
+  <text x="304" y="308.5" font-size="19" font-weight="600" fill="#11213b">65.8</text>
+  <path d="M292 48V324" stroke="#56667e" stroke-width="1.5"/>
+</svg>

@@ -1,4 +1,4 @@
-"""Regenerate the static publication archive from its public metadata.
+"""Regenerate the static publication archive, and "Recent papers" on the home page, from the public metadata.
 
 Run: python3 scripts/build_publications.py
 The complete bibliography is HTML, so it remains readable without JavaScript.
@@ -13,6 +13,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
+RECENT = 8   # papers shown on the home page: the first records in data/publications.json
 KINDS = {'conference': 'conference paper', 'journal': 'journal article', 'workshop': 'workshop paper'}
 # Venue tag order on the publications page. A venue missing from this list still
 # gets its own tag and count automatically, placed after the listed venues
@@ -72,6 +73,18 @@ def venue_family(pub):
 def plural(count, noun):
     return f'{count} {noun}{"" if count == 1 else "s"}'
 
+def explaining_posts():
+    """Published blog posts that explain a paper: {paper id: post folder}, read from the first lines of each post."""
+    found = {}
+    for path in (ROOT / 'blog' / 'posts').glob('*.md'):
+        head = re.match(r'---\s*\n(.*?)\n---', path.read_text(encoding='utf-8'), re.S)
+        explains = head and re.search(r'^explains:\s*([\w-]+)', head[1], re.M)
+        slug = head and re.search(r'^slug:\s*([\w-]+)', head[1], re.M)
+        if explains and not path.name.startswith('_'):
+            found[explains[1]] = slug[1] if slug else re.sub(r'^\d{4}-\d{2}-\d{2}-', '', path.stem)
+    return found
+
+
 def load_records():
     """Read and validate data/publications.json; the CV builder shares this."""
     try:
@@ -82,18 +95,35 @@ def load_records():
     return records
 
 
-def author_html(author):
-    name = escape(author['name'])
-    lead = author.get('first') or author.get('coFirst')
-    classes = ('self-author ' if author['name'] == 'Kshitij Mishra' else '') + ('first-author' if lead else '')
-    tag = 'strong' if author['name'] == 'Kshitij Mishra' else 'span'
-    return f'<{tag} class="{classes.strip()}">{name}</{tag}>'
+def authors_html(pub):
+    """Author list with Kshitij Mishra in bold and an asterisk on authors who contributed equally as first authors."""
+    shared = sum(bool(a.get('coFirst')) for a in pub['authors']) > 1
+    names = []
+    for a in pub['authors']:
+        name = escape(a['name']) + ('*' if shared and a.get('coFirst') else '')
+        names.append(f'<strong>{name}</strong>' if a['name'] == 'Kshitij Mishra' else name)
+    return ', '.join(names)
+
+
+def links_html(pub):
+    pairs = [(pub.get('post'), 'In plain words'), (pub.get('url'), 'Paper'), (pub.get('code'), 'Code')]
+    return ''.join(f'<a href="{escape(url, quote=True)}">{label}</a>' for url, label in pairs if url)
+
+
+def recent_html(pub):
+    """One entry of "Recent papers" on the home page."""
+    title, summary, links = escape(pub['title']), escape(pub.get('summary') or ''), links_html(pub)
+    if pub.get('post') or pub.get('url'):
+        title = f'<a href="{escape(pub.get("post") or pub["url"], quote=True)}">{title}</a>'
+    return (f'<li><p class="paper-venue">{escape(pub["venue"])}</p><div><h3>{title}</h3><p class="paper-authors">{authors_html(pub)}</p>'
+            + (f'<p class="paper-summary">{summary}</p>' if summary else '') + (f'<p class="paper-links">{links}</p>' if links else '') + '</div></li>')
+
 
 def publication_html(pub):
     title = escape(pub['title'])
-    if pub.get('url'):
-        title = f'<a href="{escape(pub["url"], quote=True)}">{title} <span aria-hidden="true">↗</span></a>'
-    authors = ', '.join(author_html(a) for a in pub['authors'])
+    if pub.get('post') or pub.get('url'):
+        title = f'<a href="{escape(pub.get("post") or pub["url"], quote=True)}">{title}</a>'
+    authors = authors_html(pub)
     venue = escape(pub['venue'])
     metadata = escape(pub.get('metadata', ''))
     if metadata:
@@ -101,32 +131,37 @@ def publication_html(pub):
     if pub['kind'] == 'journal':
         venue += f' · {pub["year"]}'
     if pub['status'] == 'accepted':
-        venue += '<span class="accepted-label">Accepted</span>'
-    links = []
-    if pub.get('url'):
-        links.append(f'<a href="{escape(pub["url"], quote=True)}">Paper ↗</a>')
-    if pub.get('code'):
-        links.append(f'<a href="{escape(pub["code"], quote=True)}">Code ↗</a>')
-    resources = '<div class="archive-links">' + ''.join(links) + '</div>' if links else ''
+        venue += '<span class="accepted-label">To appear</span>'
+    summary = f'<p class="archive-summary">{escape(pub["summary"])}</p>' if pub.get('summary') else ''
+    resources = f'<div class="archive-links">{links_html(pub)}</div>' if links_html(pub) else ''
     return f'''<article class="archive-publication" id="{escape(pub['id'])}" data-venue="{escape(venue_family(pub), quote=True)}" data-year="{pub['year']}">
-      <h3>{title}</h3><p class="archive-authors">{authors}</p><p class="archive-venue">{venue}</p>{resources}
+      <h3>{title}</h3><p class="archive-authors">{authors}</p><p class="archive-venue">{venue}</p>{summary}{resources}
     </article>'''
 
 def main():
     records = load_records()
+    posts = explaining_posts()
+    for pub in records:                              # the title and a link lead to the plain-language post, when there is one
+        pub['post'] = f'blog/{posts[pub["id"]]}/' if pub['id'] in posts else None
     counts = Counter(venue_family(p) for p in records)
     years = sorted({p['year'] for p in records}, reverse=True)
     kind_counts = Counter(p['kind'] for p in records)
     totals = [f'<strong>{plural(len(records), "publication")}</strong>']
     totals += [plural(kind_counts[kind], label) for kind, label in KINDS.items() if kind_counts[kind]]
     home = (ROOT / 'index.html').read_text(encoding='utf-8')
+    recent = '\n'.join(recent_html(p) for p in records[:RECENT])
+    note = '\n<p class="paper-note">* Equal contribution</p>' if any(authors_html(p).count('*') for p in records[:RECENT]) else ''
+    home, count = re.subn(r'(<!-- papers:start -->).*?(<!-- papers:end -->)', lambda m: f'{m[1]}\n<ul class="papers">\n{recent}\n</ul>{note}\n{m[2]}', home, flags=re.S)
+    if count != 1:
+        raise SystemExit('index.html needs one papers:start and one papers:end comment')
+    (ROOT / 'index.html').write_text(home, encoding='utf-8')
     header = home.split('  <main id="main">')[0]
-    header = header.replace('<title>Kshitij Mishra · Adaptive &amp; Trustworthy AI Agents</title>', '<title>Publications · Kshitij Mishra</title>')
     header = re.sub(r'<title>.*?</title>', '<title>Publications · Kshitij Mishra</title>', header)
     header = re.sub(r'<meta name="description"[^>]+>', '<meta name="description" content="Published and accepted research by Kshitij Mishra, grouped by year, with venue counts and first-author contribution markers.">', header)
     header = header.replace('rel="canonical" href="https://mishrakshitij.github.io/"', 'rel="canonical" href="https://mishrakshitij.github.io/publications.html"')
     header = header.replace('property="og:url" content="https://mishrakshitij.github.io/"', 'property="og:url" content="https://mishrakshitij.github.io/publications.html"')
     header = re.sub(r'<meta property="og:title"[^>]+>', '<meta property="og:title" content="Publications · Kshitij Mishra">', header)
+    header = re.sub(r'<meta property="og:description"[^>]+>', '<meta property="og:description" content="Published and accepted research by Kshitij Mishra, grouped by year.">', header)
     for anchor in ('about', 'research', 'patents', 'experience', 'contact'):
         header = header.replace(f'href="#{anchor}"', f'href="index.html#{anchor}"')
     header = re.sub(r'(href="publications\.html(?:\?[^" ]*)?")>Publications', r'\1 aria-current="page">Publications', header)
@@ -152,12 +187,12 @@ def main():
 
     page = header + f'''  <main id="main" class="publications-page container">
     <h1>Publications</h1>
-    <p class="archive-intro">Published and accepted work, organized by year. <a class="text-link" href="https://scholar.google.com/citations?user=jfTVBUQAAAAJ">Google Scholar ↗</a></p>
+    <p class="archive-intro">Published and accepted work, by year. Also on <a href="https://scholar.google.com/citations?user=jfTVBUQAAAAJ">Google Scholar</a>.</p>
     <p class="archive-totals">{' · '.join(totals)}</p>
     <div class="venue-summary" role="group" aria-label="Publication counts and venue filters">{''.join(chips)}</div>
     <p class="publication-note">Counts include accepted papers. Conference totals include Findings papers.</p>
     <div class="archive-controls"><label class="archive-search" for="publication-search">Search <input id="publication-search" type="search" placeholder="Title, author, or venue" autocomplete="off"></label><label class="archive-sort" for="publication-sort">Year order <select id="publication-sort"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></label></div>
-    <p class="archive-legend"><strong>Kshitij Mishra</strong> is shown in bold. <span class="first-author">Dotted blue underline</span> marks first and joint-first authors.</p>
+    <p class="archive-legend">* Equal contribution as first authors.</p>
     <p id="publication-status" class="sr-only" aria-live="polite">Showing {len(records)} publications.</p>
     <div class="archive-layout"><nav class="year-nav" aria-label="Publication years"><span class="eyebrow">By year</span>{year_links}</nav><div id="publication-years">{''.join(groups)}<p class="archive-empty" id="publication-empty" hidden>No publications match this search. Try another term or select All.</p></div></div>
   </main>

@@ -1,18 +1,23 @@
-# Editing the academic profile
+# Editing the home page
 
-- Edit the biography in the `profile-content` block of `index.html`.
-- Edit the Postdoc, Ph.D., and M.Tech. timeline in its `profile-bio` section, beneath
-  the curiosity–learning–experience–innovation loop.
-- Edit the CAST summary, Current questions, and Looking ahead in the
-  `cast-overview` block of `index.html`, below Latest in the main column.
-- Edit the short figure captions in `research-themes.js`; keep the initial
-  Consistent caption in `index.html` in sync.
-- Preserve the script order: `research-themes.js` before `script.js`.
-- After changing the shared menu or stylesheet/script versions, run
-  `python3 scripts/build_publications.py` and `python3 scripts/build_patents.py`
-  to update both archive pages. The Rebuild publication pages GitHub Action
-  also runs both after every push that touches `index.html`.
-- Edit the patent citation in `scripts/build_patents.py` and regenerate its page.
+The home page is `index.html`. Its parts, from top to bottom:
 
-The full career history remains in the CV; the homepage shows a compact
-Bio timeline, with Honors and Fellowships below it. CAST is the homepage's Research Interests section.
+- **Introduction**: name, role and one-line statement in `intro-head`, the paragraphs in `intro-text`, and the
+  photo, emails and profiles in `intro-side`.
+- **Research**: the CAST figure and one block per aim (`aim-c`, `aim-a`, `aim-s`, `aim-t`), each with a sentence and
+  papers linked by their id in `data/publications.json`. Below them, "Questions I work on now" and "Where this is going".
+- **Recent papers**: filled by `scripts/build_publications.py` with the first eight records of
+  `data/publications.json`. Do not edit it by hand; add a `summary` to a record to change its sentence.
+- **Experience and education**, **Honors and fellowships**, and the Sanskrit line with its small loop.
+
+The CAST figure is drawn by `scripts/cast_figure.py`. Run it after changing it; it rewrites the part of `index.html`
+between the `cast:start` and `cast:end` comments. Its signals run through the network once, when the figure first comes
+into view, and then it stays still.
+
+The publications, patents and blog pages copy the header and footer from `index.html`. After changing the menu, run
+`build_publications.py`, `build_patents.py` and `build_blog.py`, or push: the GitHub Actions run them.
+
+After changing `styles.css` or `script.js`, change the `?v=...` text in `index.html`, so that browsers fetch the new file.
+
+`assets/social-card.png` is the picture shown when the site is shared: a screenshot of `scripts/social-card.html`, 1200
+by 630 pixels. The full career history stays in the CV.

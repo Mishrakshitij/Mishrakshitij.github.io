@@ -1,38 +1,50 @@
-% Adapted from the uploaded settings.sty by LianTze Lim.
-% Original green gradient and burgundy bookmark accents retained.
+% Layout of the CV: white paper, navy ink and one blue, with the typefaces of the website.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{settings}[2026/09/12 Revised original CurVe CV theme]
-\RequirePackage[a4paper,top=17mm,bottom=18mm,left=18mm,right=18mm]{geometry}
+\ProvidesPackage{settings}[2026/12/23 Layout of Kshitij Mishra's CV]
+\RequirePackage[a4paper,top=18mm,bottom=20mm,left=19mm,right=19mm]{geometry}
 \RequirePackage{fontspec}
-\setmainfont{CrimsonText}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
-\setsansfont{Cabin}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]
-\newenvironment{description}{}{} % CurVe does not define the standard description list.
-\RequirePackage{xcolor,tikz,tabularx,array,enumitem,needspace,lastpage,ragged2e}
-\RequirePackage[unicode,colorlinks=true,urlcolor=black,linkcolor=black,pdfauthor={Kshitij Mishra},pdftitle={Kshitij Mishra - Curriculum Vitae},pdfsubject={Research on adaptive and trustworthy AI agents}]{hyperref}
-\definecolor{SwishLineColour}{HTML}{88AC0B}
-\definecolor{MarkerColour}{HTML}{B6073F}
-\definecolor{Subtle}{HTML}{505050}
-\definecolor{AuthorBlue}{HTML}{3475B0}
+\setmainfont{SourceSans3}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-It,BoldItalicFont=*-SemiboldIt]
+\newfontfamily\headfont{SourceSerif4-Semibold}[Path=fonts/,Extension=.ttf]
+\newfontfamily\namefont{SourceSerif4Display-Semibold}[Path=fonts/,Extension=.ttf]
+\RequirePackage{xcolor,enumitem,needspace,lastpage,ragged2e}
+\RequirePackage[unicode,hidelinks,pdfauthor={Kshitij Mishra},pdftitle={Kshitij Mishra - Curriculum Vitae},pdfsubject={Research on AI agents that keep learning and stay trustworthy}]{hyperref}
+\definecolor{Ink}{HTML}{11213B}    % headings, names, titles
+\definecolor{Body}{HTML}{243247}   % text
+\definecolor{Soft}{HTML}{56667E}   % dates, venues, footer
+\definecolor{Blue}{HTML}{1D5AA6}   % links
+\definecolor{Line}{HTML}{C3D0E2}   % rules
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
-\setlength{\tabcolsep}{0pt}
-\setlist[itemize]{leftmargin=12pt,itemsep=2pt,topsep=3pt,parsep=0pt,label=\textbullet}
-% Footer through the LaTeX kernel, so it sits exactly \footskip below the text in
-% every TeX distribution (fancyhdr 4.0, bundled with Tectonic, places it a line lower).
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=11pt,itemsep=1.5pt,topsep=2.5pt,parsep=0pt,label=\textcolor{Soft}{\textbullet}}
+% The footer goes through the LaTeX kernel, so that it sits \footskip below the text in every TeX distribution.
+\makeatletter
 \def\ps@cvfooter{\let\@oddhead\@empty\let\@evenhead\@empty
-  \def\@oddfoot{\sffamily\fontsize{8}{10}\selectfont\color{Subtle}Kshitij Mishra\enspace |\enspace Curriculum Vitae\hfil\thepage\,/\,\pageref*{LastPage}}%
+  \def\@oddfoot{\fontsize{8.5}{10}\selectfont\color{Soft}Kshitij Mishra, Curriculum Vitae\hfil\thepage\ of \pageref*{LastPage}}%
   \let\@evenfoot\@oddfoot}
+\makeatother
 \pagestyle{cvfooter}
-\setlength{\footskip}{24pt}
-\newcommand{\greenrule}{\par\noindent\begin{tikzpicture}\shade[left color=SwishLineColour!75,right color=white] (0,0) rectangle (\linewidth,2.2pt);\end{tikzpicture}\par}
-\newcommand{\makerubrichead}[1]{\par\addvspace{8pt}\Needspace{50pt}{\sffamily\fontsize{14}{17}\selectfont\bfseries #1\par}\vspace{-4pt}\greenrule\nobreak\vspace{0pt}}
-\newcommand{\bookmark}{\tikz[baseline=0pt]{\fill[MarkerColour] (0,0)--(0,7pt)--(5pt,7pt)--(5pt,0)--(2.5pt,1.8pt)--cycle;}}
-\newcommand{\cventry}[3]{\par\noindent\begin{minipage}[t]{82pt}\vspace{0pt}\small\color{Subtle}#1\end{minipage}\hspace{8pt}\begin{minipage}[t]{5pt}\vspace{0pt}\bookmark\end{minipage}\hspace{10pt}\begin{minipage}[t]{\dimexpr\linewidth-105pt}\vspace{0pt}\RaggedRight\textbf{#2}\par #3\end{minipage}\par\vspace{5pt}}
-\newcommand{\firstauthor}[1]{\tikz[baseline=(author.base)]{\node[inner sep=0pt,outer sep=0pt] (author) {#1};\draw[AuthorBlue,densely dotted,line width=.55pt] ([yshift=-1.8pt]author.south west)--([yshift=-1.8pt]author.south east);}}
-\newcommand{\publication}[5]{\par\noindent\begin{minipage}{\linewidth}\fontsize{10}{12.2}\selectfont\begin{minipage}[t]{62pt}\vspace{0pt}\raggedright\sffamily\fontsize{8.8}{11}\selectfont\color{MarkerColour}#1\end{minipage}\hspace{10pt}\begin{minipage}[t]{\dimexpr\linewidth-72pt}\vspace{0pt}\RaggedRight\textbf{#2}\par\vspace{1pt}#3\par\vspace{1pt}{\color{Subtle}#4}\enspace #5\end{minipage}\end{minipage}\par\vspace{7pt}}
-\newcommand{\resource}[2]{\href{#1}{\textcolor{MarkerColour}{\sffamily\fontsize{8.5}{10}\selectfont #2}}}
-\newcommand{\serviceentry}[2]{\par\noindent\begin{minipage}[t]{48pt}\vspace{0pt}\small\color{Subtle}#1\end{minipage}\hspace{12pt}\begin{minipage}[t]{\dimexpr\linewidth-60pt}\vspace{0pt}\RaggedRight #2\end{minipage}\par\vspace{4pt}}
-\newcommand{\compactitem}[2]{\textbf{#1}\enspace #2\par\vspace{5pt}}
-\AtBeginDocument{\RaggedRight\fontsize{10.5}{13}\selectfont}
+\setlength{\footskip}{26pt}
+\newcommand{\cvstrong}[1]{\textcolor{Ink}{\textbf{#1}}}
+\newcommand{\bluelink}[2]{\href{#1}{\textcolor{Blue}{#2}}}
+\newcommand{\separator}{\enspace\textcolor{Line}{|}\enspace}
+% Headings
+\newcommand{\cvsection}[1]{\par\addvspace{12pt}\Needspace{64pt}{\headfont\fontsize{14.5}{17}\selectfont\color{Ink}\strut #1\par}\nointerlineskip\vspace{1pt}{\color{Line}\hrule height .8pt}\nobreak\vspace{5pt}}
+\newcommand{\cvsubsection}[1]{\par\addvspace{8pt}\Needspace{50pt}{\cvstrong{\strut #1}\par}\nobreak\vspace{3pt}}
+% Entries: a narrow left column for dates or venues, and the text beside it. Struts keep the space between entries even.
+\newlength{\leftcolumn}\setlength{\leftcolumn}{112pt}
+\newcommand{\laststrut}{\ifvmode\else\strut\fi}
+\newcommand{\twocolumns}[2]{\par\nointerlineskip\noindent\begin{minipage}[t]{\leftcolumn}\RaggedRight\strut #1\laststrut\end{minipage}\begin{minipage}[t]{\dimexpr\linewidth-\leftcolumn}\RaggedRight\strut #2\laststrut\end{minipage}\par}
+\newcommand{\cventry}[3]{\twocolumns{\textcolor{Soft}{#1}}{\cvstrong{#2}\par #3}\vspace{5pt}}
+\newcommand{\cvline}[2]{\twocolumns{\textcolor{Soft}{#1}}{#2}\vspace{2pt}}
+% \publication{venue}{title}{authors}{journal details or empty}{links}
+\newcommand{\publication}[5]{\twocolumns{#1}{\cvstrong{#2}\par #3\def\details{#4}\ifx\details\empty\enspace #5\else\par\textcolor{Soft}{#4}\enspace #5\fi}\vspace{4.5pt}}
+\newcommand{\resource}[2]{\bluelink{#1}{#2}}
+% Older names, still used by the private pages (manuscripts, referees) that are not in this repository
+\newcommand{\makerubrichead}[1]{\cvsection{#1}}
+\newcommand{\serviceentry}[2]{\cvline{#1}{#2}}
+\newcommand{\compactitem}[2]{\cvstrong{#1}\enspace #2\par\vspace{5pt}}
+\newcommand{\firstauthor}[1]{#1}
+\AtBeginDocument{\RaggedRight\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{10}{13}\selectfont\color{Body}}
 \emergencystretch=2em
+\hyphenpenalty=10000\exhyphenpenalty=10000
 \clubpenalty=10000\widowpenalty=10000

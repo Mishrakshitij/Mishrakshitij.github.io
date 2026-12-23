@@ -16,3 +16,7 @@ cv/*.fdb_latexmk
 cv/*.xdv
 cv/*.synctex.gz
 cv/*.pdf
+
+# Private blog drafts and their local preview (scripts/build_blog.py --drafts)
+blog/drafts/
+_preview/

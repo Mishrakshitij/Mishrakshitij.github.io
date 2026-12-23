@@ -2,7 +2,7 @@
 
 Personal academic website for Kshitij Mishra, Postdoctoral Associate at MBZUAI.
 
-The site presents my research on adaptive and trustworthy foundation-model agents, publications, patents, public research software, experience, and contact information. CAST—Consistent, Adaptive, Strategic, and Trustworthy—is the organizing research agenda.
+The site has a home page, publications, a blog, patents and the CV. CAST, short for Consistent, Adaptive, Strategic and Trustworthy, names the four aims of the research, and the figure on the home page shows them around one learning agent.
 
 ## Website
 
@@ -14,22 +14,48 @@ The repository is named `Mishrakshitij.github.io` to serve the account root. Git
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Compact biography, Latest, research interests, CAST, patents, experience, and contact |
-| `publications.html` | Complete static publication archive, grouped by year (generated; do not edit by hand) |
+| `index.html` | Home page: introduction, research, recent papers, background. See `scripts/PROFILE.md` |
+| `blog/posts/` | Blog posts in Markdown, one file each; `_template.md` shows everything a post can contain |
+| `blog/images/` | Pictures used in posts |
+| `scripts/build_blog.py` | Builds the blog pages, the feed (`blog/feed.xml`) and `sitemap.xml` from the posts |
+| `.github/workflows/build-blog.yml` | Runs that script on GitHub when a post is pushed |
 | `data/publications.json` | Public bibliography and author contribution metadata |
-| `scripts/build_publications.py` | Regenerates the publication archive, totals, and venue tags |
-| `.github/workflows/rebuild-pages.yml` | Rebuilds the archive pages and the CV on GitHub after the data, CV source, or shared header changes |
+| `publications.html`, `patents.html` | Generated pages; do not edit by hand |
+| `scripts/build_publications.py`, `scripts/build_patents.py` | Regenerate those two pages; the first also fills **Recent papers** on the home page |
+| `.github/workflows/rebuild-pages.yml` | Rebuilds them and the CV on GitHub after the data, CV source, or shared header changes |
 | `cv/` | LaTeX source of the public CV; see `cv/README.md` |
 | `scripts/build_cv.py` | Regenerates the CV's publication lists from `data/publications.json` and compiles the CV |
+| `scripts/cast_figure.py` | Draws the CAST figure on the home page and in the share image |
+| `styles.css` | All styles; colors and fonts are at the top |
+| `script.js` | Phone menu, the single pass of signals through the CAST figure, blog topic filter, copy button |
 | `publications.js` | Year ordering, venue filters, and publication search |
-| `styles.css` | Layout, colors, typography, responsive behavior, and motion preferences |
-| `script.js` | CAST research map, curiosity cycle, and mobile navigation |
-| `assets/kshitij-mishra.png` | Profile portrait |
-| `assets/Kshitij_Mishra_CV.pdf` | Public CV, compiled from `cv/` |
-| `favicon.svg` | Browser icon |
-| `sitemap.xml` | Canonical page URL for search engines |
+| `assets/fonts/` | Source Serif 4, Source Sans 3 and, for the Sanskrit line, Tiro Devanagari Sanskrit, with their open licenses |
+| `assets/kshitij-mishra.png` | Portrait, original; the pages use the two smaller `.webp` copies made from it |
+| `assets/social-card.png` | Picture shown when the site is shared, made from `scripts/social-card.html` |
 
-All essential information is available in HTML. JavaScript enhances the research map and navigation. The page respects reduced-motion preferences and includes keyboard-accessible controls.
+All essential information is available without JavaScript. The site respects reduced-motion preferences and works with the keyboard.
+
+## Write a blog post
+
+**On GitHub:** open `blog/posts/`, choose *Add file → Create new file*, name it `2027-01-15-short-name.md`, paste `_template.md` into it, write, and commit. About a minute later the post is live at `https://mishrakshitij.github.io/blog/short-name/`.
+
+**On your computer**, with a private draft first:
+
+```sh
+pip install markdown pygments latex2mathml                  # once
+python3 scripts/build_blog.py --new "A working title"       # creates blog/drafts/<date>-a-working-title.md
+python3 scripts/build_blog.py --drafts                      # preview: serve the folder, open _preview/blog/
+python3 scripts/build_blog.py --publish a-working-title     # moves it, with its pictures, to blog/posts/
+git add blog sitemap.xml && git commit -m "New post" && git push
+```
+
+- This repository is public. Anything in `blog/posts/` can be read on GitHub, so keep unfinished text in `blog/drafts/`, which Git ignores. Those drafts exist only on your computer.
+- The first lines of a post, between the two `---`, hold its `title` and `summary` (both required), `tags`, and optionally `updated`, `cover`, `cover_alt` and `papers` (ids from `data/publications.json`, listed at the end of the post).
+- **A post that explains a paper** has the line `explains: <paper id>`. The paper then appears in a box at the top of the post, and the paper's title on the home page and the publications page leads to the post.
+- Drawings saved as `.svg` in `blog/images/` are placed into the page itself, so they stay sharp and use the page's font. On phones they can be moved sideways.
+- Posts can contain headings, pictures with captions, tables, code in color, footnotes, boxes for side remarks, and maths between `$` or `$$`. Write `\$` for a dollar sign when two of them are on the same line.
+- Three or more `##` headings give the post a table of contents. The reading time, the citation, the feed entry and the links to the neighboring posts are added automatically.
+- To change a post, edit its file. To remove it, delete the file. A mistake in the first lines, a missing picture or an unknown paper id stops the build with an explanation, and the site stays as it was.
 
 ## Add a publication
 
@@ -39,6 +65,7 @@ Add one record at the top of `data/publications.json` (newest first) and push to
 {
   "id": "short-name",
   "title": "SHORT-NAME: Full Paper Title",
+  "summary": "One plain sentence on what the paper does.",
   "year": 2027,
   "venue": "ICLR 2027",
   "kind": "conference",
@@ -55,15 +82,15 @@ Everything on the publications page is computed from the records: the total, the
 
 - `id`: lowercase letters, digits, and hyphens; it becomes the paper's anchor, e.g. `publications.html#probe`.
 - `venue`: the exact venue as cited, e.g. `NeurIPS 2026`, `Findings of EMNLP 2026`, or a journal name. The tag is the venue without its year (`NeurIPS`); set `venueGroup` to choose a different tag, e.g. a journal abbreviation such as `IEEE TCSS`.
-- `kind`: `conference`, `journal`, or `workshop`. `status`: `published` or `accepted`; accepted papers carry an Accepted label, and work under review stays off the site.
+- `kind`: `conference`, `journal`, or `workshop`. `status`: `published` or `accepted`; accepted papers are marked "To appear" until you set them to `published`, and work under review stays off the site.
 - `first` marks the first listed author; `coFirst` marks explicitly documented equal contributions. Both default to false.
-- Optional: `metadata` (journal volume and pages), `url` (paper link), `code` (repository link), `cvLabel` (the CV's left-column label when it differs from the tag, e.g. `Neurocomp.`).
+- Optional: `summary` (one plain sentence, shown under the title), `metadata` (journal volume and pages), `url` (paper link), `code` (repository link), `cvLabel` (a short journal name for the CV's left column, e.g. `Neurocomp.`).
 
-Tags combine main-conference and Findings papers under the conference name and group IEEE Transactions journals under IEEE Txns.; IEEE SMC remains a separate conference. `VENUE_ORDER` at the top of `scripts/build_publications.py` sets the tag order; unlisted venues follow automatically. The website bolds Kshitij Mishra and adds dotted blue underlining to first and joint-first authors. The CV uses the same records for its publication lists and counts. The **Latest** bullets are updated separately.
+Tags combine main-conference and Findings papers under the conference name and group IEEE Transactions journals under IEEE Txns.; IEEE SMC remains a separate conference. `VENUE_ORDER` at the top of `scripts/build_publications.py` sets the tag order; unlisted venues follow automatically. The website prints Kshitij Mishra in bold and an asterisk after authors who share first authorship. The CV uses the same records for its publication lists and counts. **Recent papers** on the home page shows the first eight records, so a new paper at the top of the file appears there by itself.
 
 ## Other edits
 
-Edit the bullet updates under **Latest**, the **Patents** entry, and **Open research** links directly in `index.html`. Patent metadata links to its public record; publication code links are maintained in `data/publications.json`. The CAST introduction states the focus on building trustworthy AI systems, with further safety and security details in the interactive T node. The **CV** navigation link opens `assets/Kshitij_Mishra_CV.pdf` in a new tab. The Sanskrit quote and its translation sit directly below Research interests. The portrait sidebar contains affiliation, both email addresses, LinkedIn, and the interactive curiosity cycle. The publications and patents pages copy the shared header from `index.html`; the Action regenerates both whenever it changes. Both animations have pause controls and respect reduced-motion preferences.
+`scripts/PROFILE.md` explains how to edit the home page, the picture at the top and the shared menu. The patent entry is in `scripts/build_patents.py`. The **CV** link opens `assets/Kshitij_Mishra_CV.pdf`.
 
 ## Preview locally
 
@@ -77,10 +104,10 @@ Open http://localhost:8000 in a browser. Check a narrow mobile viewport before p
 
 ## Public content
 
-The downloadable CV contains the public professional record. Work under review and unpublished technical details are excluded. Research interests describe an evolving agenda; the site does not imply an established CAST laboratory or faculty appointment.
+The downloadable CV contains the public professional record. Work under review and unpublished technical details are excluded. The research section describes an evolving agenda.
 
 The website has no analytics, advertising, contact-form backend, or embedded tracking widgets. Contact links open the visitor's email application or the linked professional profile.
 
 ## Moving to a new address
 
-Keep relative asset paths. Update the canonical URL, Open Graph URL/image in `index.html`, and `sitemap.xml`. Configure a custom domain in GitHub Pages settings before adding a `CNAME` file. Update links from the GitHub profile after the new address is live.
+Keep relative asset paths. Update the canonical URL and Open Graph URL/image in `index.html`, and `SITE` in `scripts/build_blog.py`. Configure a custom domain in GitHub Pages settings before adding a `CNAME` file. Update links from the GitHub profile after the new address is live.

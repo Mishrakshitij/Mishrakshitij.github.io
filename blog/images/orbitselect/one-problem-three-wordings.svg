@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345">
+  <defs>
+    <g id="orbitselect-a-right"><circle r="17" fill="#1d5aa6"/><path d="M-7.4 0.6L-2.4 5.8L7.4 -5.4" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="orbitselect-a-wrong"><circle r="16" fill="#ffffff" stroke="#56667e" stroke-width="2"/><path d="M-5.2 -5.2L5.2 5.2M5.2 -5.2L-5.2 5.2" stroke="#56667e" stroke-width="2.8" stroke-linecap="round"/></g>
+  </defs>
+  <rect x="1" y="1" width="238" height="150" rx="5" fill="#ffffff" stroke="#a8c0df" stroke-width="1.5"/>
+  <text x="120" y="29" font-size="18" fill="#56667e" text-anchor="middle">Wording 1</text>
+  <text x="120" y="65" font-size="19" fill="#11213b" text-anchor="middle">Solve this math problem.</text>
+  <rect x="38" y="85" width="164" height="48" rx="5" fill="#dfe9f6"/>
+  <text x="120" y="117" font-size="22" font-weight="600" fill="#11213b" text-anchor="middle">3x + 5 = 20</text>
+  <path d="M120 158V184" stroke="#56667e" stroke-width="2" fill="none"/><path d="M113 182H127L120 194Z" fill="#56667e"/>
+  <text x="136" y="179" font-size="18" fill="#56667e">four tries</text>
+  <rect x="1" y="196" width="238" height="148" rx="5" fill="#dfe9f6"/>
+  <use href="#orbitselect-a-right" x="54" y="234"/>
+  <use href="#orbitselect-a-wrong" x="98" y="234"/>
+  <use href="#orbitselect-a-right" x="142" y="234"/>
+  <use href="#orbitselect-a-wrong" x="186" y="234"/>
+  <text x="120" y="290" font-size="21" font-weight="600" fill="#1d5aa6" text-anchor="middle">Mixed</text>
+  <text x="120" y="318" font-size="18" fill="#11213b" text-anchor="middle">Sam can compare</text>
+  <rect x="261" y="1" width="238" height="150" rx="5" fill="#ffffff" stroke="#a8c0df" stroke-width="1.5"/>
+  <text x="380" y="29" font-size="18" fill="#56667e" text-anchor="middle">Wording 2</text>
+  <text x="380" y="65" font-size="19" fill="#11213b" text-anchor="middle">Think first, then answer.</text>
+  <rect x="298" y="85" width="164" height="48" rx="5" fill="#dfe9f6"/>
+  <text x="380" y="117" font-size="22" font-weight="600" fill="#11213b" text-anchor="middle">3x + 5 = 20</text>
+  <path d="M380 158V184" stroke="#56667e" stroke-width="2" fill="none"/><path d="M373 182H387L380 194Z" fill="#56667e"/>
+  <text x="396" y="179" font-size="18" fill="#56667e">four tries</text>
+  <rect x="261" y="196" width="238" height="148" rx="5" fill="#fbe3d6"/>
+  <use href="#orbitselect-a-right" x="314" y="234"/>
+  <use href="#orbitselect-a-right" x="358" y="234"/>
+  <use href="#orbitselect-a-right" x="402" y="234"/>
+  <use href="#orbitselect-a-right" x="446" y="234"/>
+  <text x="380" y="290" font-size="21" font-weight="600" fill="#b4482a" text-anchor="middle">All right</text>
+  <text x="380" y="318" font-size="18" fill="#11213b" text-anchor="middle">Nothing to compare</text>
+  <rect x="521" y="1" width="238" height="150" rx="5" fill="#ffffff" stroke="#a8c0df" stroke-width="1.5"/>
+  <text x="640" y="29" font-size="18" fill="#56667e" text-anchor="middle">Wording 3</text>
+  <text x="640" y="124" font-size="19" fill="#11213b" text-anchor="middle">Solve the problem above.</text>
+  <rect x="558" y="45" width="164" height="48" rx="5" fill="#dfe9f6"/>
+  <text x="640" y="77" font-size="22" font-weight="600" fill="#11213b" text-anchor="middle">3x + 5 = 20</text>
+  <path d="M640 158V184" stroke="#56667e" stroke-width="2" fill="none"/><path d="M633 182H647L640 194Z" fill="#56667e"/>
+  <text x="656" y="179" font-size="18" fill="#56667e">four tries</text>
+  <rect x="521" y="196" width="238" height="148" rx="5" fill="#fbe3d6"/>
+  <use href="#orbitselect-a-wrong" x="574" y="234"/>
+  <use href="#orbitselect-a-wrong" x="618" y="234"/>
+  <use href="#orbitselect-a-wrong" x="662" y="234"/>
+  <use href="#orbitselect-a-wrong" x="706" y="234"/>
+  <text x="640" y="290" font-size="21" font-weight="600" fill="#b4482a" text-anchor="middle">All wrong</text>
+  <text x="640" y="318" font-size="18" fill="#11213b" text-anchor="middle">Nothing to compare</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" font-size="18" fill="#11213b">
+  <!-- 1 the shopper -->
+  <rect x="1" y="1" width="300" height="190" rx="6" fill="#f3f6fb" stroke="#d9e1ec"/>
+  <circle cx="31" cy="31" r="14" fill="#1d5aa6"/>
+  <text x="31" y="37" text-anchor="middle" fill="#fff" font-weight="600">1</text>
+  <text x="55" y="38" font-size="20" font-weight="600">The shopper writes</text>
+  <path d="M23 62h204a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H35l-18 12V68a6 6 0 0 1 6-6z" fill="#dfe9f6"/>
+  <text x="33" y="89">I need a flight to</text>
+  <text x="33" y="113">Lilongwe next Friday.</text>
+  <text x="17" y="167" fill="#56667e">just as a real customer would</text>
+
+  <!-- 2 the assistant -->
+  <rect x="379" y="1" width="380" height="190" rx="6" fill="#f3f6fb" stroke="#d9e1ec"/>
+  <circle cx="409" cy="31" r="14" fill="#1d5aa6"/>
+  <text x="409" y="37" text-anchor="middle" fill="#fff" font-weight="600">2</text>
+  <text x="433" y="38" font-size="20" font-weight="600">The assistant answers and acts</text>
+  <text x="395" y="88" fill="#56667e">Chat</text>
+  <path d="M453 62h284a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H465l-18 12V68a6 6 0 0 1 6-6z" fill="#fff" stroke="#a8c0df"/>
+  <text x="463" y="88">Which city are you leaving from?</text>
+  <text x="395" y="156" fill="#56667e">Log</text>
+  <rect x="447" y="130" width="296" height="40" rx="4" fill="#fbe3d6" stroke="#b4482a" stroke-width="2"/>
+  <text x="463" y="156" fill="#b4482a" font-weight="600">Search with an empty box</text>
+
+  <!-- 3 the checks -->
+  <rect x="379" y="251" width="380" height="204" rx="6" fill="#f3f6fb" stroke="#d9e1ec"/>
+  <circle cx="409" cy="281" r="14" fill="#1d5aa6"/>
+  <text x="409" y="287" text-anchor="middle" fill="#fff" font-weight="600">3</text>
+  <text x="433" y="288" font-size="20" font-weight="600">Twenty checks read both</text>
+  <path d="M398 326l6 6 12-13" fill="none" stroke="#1d5aa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="433" y="332">Prices only in dollars</text>
+  <path d="M400 350l13 13M413 350l-13 13" fill="none" stroke="#b4482a" stroke-width="3" stroke-linecap="round"/>
+  <text x="433" y="363" fill="#b4482a" font-weight="600">Every search box filled in</text>
+  <path d="M398 388l6 6 12-13" fill="none" stroke="#1d5aa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="433" y="394">No made-up flight details</text>
+  <text x="433" y="429" fill="#56667e">and 17 more house rules</text>
+
+  <!-- 4 the points -->
+  <rect x="1" y="251" width="300" height="204" rx="6" fill="#f3f6fb" stroke="#d9e1ec"/>
+  <circle cx="31" cy="281" r="14" fill="#1d5aa6"/>
+  <text x="31" y="287" text-anchor="middle" fill="#fff" font-weight="600">4</text>
+  <text x="55" y="288" font-size="20" font-weight="600">The shopper gets points</text>
+  <rect x="29" y="312" width="68" height="68" fill="#1d5aa6"/>
+  <text x="63" y="352" text-anchor="middle" fill="#fff" font-weight="600">full</text>
+  <rect x="117" y="346" width="68" height="34" fill="#1d5aa6"/>
+  <text x="151" y="369" text-anchor="middle" fill="#fff" font-weight="600">half</text>
+  <text x="239" y="369" text-anchor="middle" font-weight="600">none</text>
+  <path d="M17 381h268" stroke="#a8c0df" stroke-width="2"/>
+  <text x="63" y="404" text-anchor="middle">1st</text>
+  <text x="151" y="404" text-anchor="middle">2nd</text>
+  <text x="239" y="404" text-anchor="middle">3rd</text>
+  <text x="151" y="432" text-anchor="middle" fill="#56667e">time the same rule is broken</text>
+
+  <!-- the way round, each arrow with what it carries -->
+  <g fill="none" stroke="#1d5aa6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M312 96h56M360 88l8 8-8 8"/>
+    <path d="M559 201v40M551 233l8 8 8-8"/>
+    <path d="M368 353h-56M320 345l-8 8 8 8"/>
+    <path d="M141 241v-40M133 209l8-8 8 8"/>
+  </g>
+  <g fill="#56667e">
+    <text x="340" y="79" text-anchor="middle">chat</text>
+    <text x="577" y="227">chat and log</text>
+    <text x="340" y="336" text-anchor="middle">points</text>
+    <text x="159" y="227">learns, tries again</text>
+  </g>
+</svg>

@@ -49,10 +49,10 @@ footer = home[home.index("  <footer "):].replace('href="#about"', 'href="#main"'
 page = header + '''  <main id="main" class="patents-page container">
     <h1>Patents</h1>
     <article class="patent-entry" aria-labelledby="patent-title">
-      <h2 id="patent-title"><a href="https://patents.google.com/patent/US12456020B1/en">Systems and methods for updating large language models <span aria-hidden="true">↗</span></a></h2>
+      <h2 id="patent-title"><a href="https://patents.google.com/patent/US12456020B1/en">Systems and methods for updating large language models</a></h2>
       <p class="patent-inventors"><strong>Kshitij Mishra</strong>, Tamer Soliman, Aram Galstyan, Anoop Kumar, and Anil K Ramakrishna</p>
       <p class="patent-meta">US Patent 12,456,020 B1 · Granted <time datetime="2025-10-28">October 28, 2025</time> · Amazon Technologies, Inc.</p>
-      <a class="text-link" href="https://patents.google.com/patent/US12456020B1/en">Patent record ↗</a>
+      <a class="text-link" href="https://patents.google.com/patent/US12456020B1/en">Patent record</a>
     </article>
   </main>
 ''' + footer

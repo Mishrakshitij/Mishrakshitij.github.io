@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270">
+  <g font-size="19" fill="#11213b">
+    <text x="1" y="20" font-size="20" font-weight="600">MATH problems that the pair solved</text>
+    <!-- all problems: 537 units, so 5.37 for each percent -->
+    <g fill="#dfe9f6"><rect x="222" y="46" width="537" height="36" rx="4"/><rect x="222" y="116" width="537" height="36" rx="4"/><rect x="222" y="186" width="537" height="36" rx="4"/></g>
+    <!-- solved: 70.70, 77.70 and 92.08 percent -->
+    <path d="M222 46h375.66a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H222z" fill="#a8c0df"/>
+    <path d="M222 116h413.25a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H222z" fill="#a8c0df"/>
+    <path d="M222 186h490.47a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H222z" fill="#1d5aa6"/>
+    <g font-weight="600"><text x="1" y="60">Before extra training</text><text x="1" y="130">Trained separately</text><text x="1" y="200">Trained with CoRe</text></g>
+    <g fill="#56667e" font-size="18"><text x="1" y="83">no practice yet</text><text x="1" y="153">each practices alone</text><text x="1" y="223">they share hints</text></g>
+    <g font-weight="600" font-size="20"><text x="236" y="71">70.70%</text><text x="236" y="141">77.70%</text><text x="236" y="211" fill="#ffffff">92.08%</text></g>
+    <path d="M222 40V228" stroke="#56667e" stroke-width="1.5"/>
+    <g fill="#56667e" font-size="18"><text x="222" y="255">0</text><text x="759" y="255" text-anchor="end">all 2,500 problems</text></g>
+  </g>
+</svg>

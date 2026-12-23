@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 394">
+  <g font-size="19" fill="#11213b">
+    <!-- the problem -->
+    <rect x="1" y="1" width="758" height="50" rx="6" fill="#f3f6fb"/>
+    <text x="21" y="33">A jacket is 20% off and now costs $40. What was the old price?</text>
+    <g font-size="20" font-weight="600"><text x="1" y="91">Round 1, alone</text><text x="435" y="91">Round 2, with the hint</text></g>
+    <!-- cards -->
+    <g fill="#ffffff" stroke="#a8c0df" stroke-width="1.5"><rect x="1" y="107" width="324" height="112" rx="6"/><rect x="435" y="279" width="324" height="112" rx="6"/></g>
+    <rect x="1" y="279" width="324" height="112" rx="6" fill="#fbe3d6"/>
+    <rect x="435" y="107" width="324" height="112" rx="6" fill="#dfe9f6"/>
+    <!-- Maya, round 1 -->
+    <text x="21" y="139" font-size="20" font-weight="600">Maya</text>
+    <text x="21" y="170">$40 is 80% of the old price.</text>
+    <text x="21" y="200">Old price: <tspan font-weight="600">$50</tspan></text>
+    <!-- Leo, round 1 -->
+    <text x="21" y="311" font-size="20" font-weight="600">Leo</text>
+    <text x="21" y="342">$40 plus 20% is $48.</text>
+    <text x="21" y="372">Old price: <tspan font-weight="600">$48</tspan></text>
+    <!-- the hint -->
+    <text x="455" y="139" font-size="20" font-weight="600">The hint</text>
+    <text x="455" y="170">$40 is 80% of the old price.</text>
+    <text x="455" y="200" fill="#56667e">Old price: answer removed</text>
+    <!-- Leo, round 2 -->
+    <text x="455" y="311" font-size="20" font-weight="600">Leo</text>
+    <text x="455" y="342">80% is $40, so 100% is $50.</text>
+    <text x="455" y="372">Old price: <tspan font-weight="600">$50</tspan></text>
+    <!-- right and wrong -->
+    <path d="M288 133l6 6 11-13M722 305l6 6 11-13" fill="none" stroke="#1d5aa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 298l12 12M303 298l-12 12" fill="none" stroke="#b4482a" stroke-width="3" stroke-linecap="round"/>
+    <!-- points -->
+    <g fill="#1d5aa6"><rect x="235" y="180" width="70" height="28" rx="4"/><rect x="599" y="352" width="140" height="28" rx="4"/></g>
+    <g fill="#ffffff" font-size="18" font-weight="600" text-anchor="middle"><text x="270" y="200">points</text><text x="669" y="372">points + bonus</text></g>
+    <!-- arrows -->
+    <g fill="none" stroke="#1d5aa6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M334 163H426M417 155l9 8-9 8"/>
+      <path d="M597 228V270M589 261l8 9 8-9"/>
+      <path d="M334 335H426M417 327l9 8-9 8"/>
+    </g>
+    <g fill="#56667e" font-size="18"><text x="380" y="144" text-anchor="middle">becomes</text><text x="380" y="316" text-anchor="middle">tries again</text><text x="614" y="255">helps</text></g>
+  </g>
+</svg>

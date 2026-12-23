@@ -1,0 +1,56 @@
+# Push a Markdown file to blog/posts/ and this workflow turns it into a page, updates the
+# blog list, the feed and the sitemap, and commits them. GitHub Pages then publishes the result.
+name: Build the blog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - blog/posts/**
+      - blog/images/**
+      - scripts/build_blog.py
+      - data/publications.json
+      - index.html
+      - .github/workflows/build-blog.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-blog
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Build the posts
+        run: |
+          pip install --quiet markdown==3.11.4 pygments==2.20.0 latex2mathml==3.81.1
+          python scripts/build_blog.py
+
+      - name: Commit the pages
+        run: |
+          git add -A -- blog sitemap.xml
+          if git diff --cached --quiet; then
+            echo "The blog already matches its posts; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build the blog from its posts"
+          # the publication workflow may push at the same moment, so try again after a pull
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

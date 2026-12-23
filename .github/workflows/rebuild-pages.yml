@@ -1,7 +1,7 @@
 # Adding a record to data/publications.json is the only edit a new paper needs:
 # this workflow regenerates the static archive pages (list, totals, per-year
-# counts, and venue tags) and the public CV, commits them, and GitHub Pages
-# publishes the result.
+# counts, and venue tags), "Recent papers" on the home page and the public CV,
+# commits them, and GitHub Pages publishes the result.
 name: Rebuild publication pages
 
 on:
@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - data/publications.json
+      - blog/posts/**
       - scripts/build_publications.py
       - scripts/build_patents.py
       - scripts/build_cv.py
@@ -49,7 +50,7 @@ jobs:
 
       - name: Commit regenerated files
         run: |
-          files="publications.html patents.html assets/Kshitij_Mishra_CV.pdf cv/publications-*.tex"
+          files="index.html publications.html patents.html assets/Kshitij_Mishra_CV.pdf cv/publications-*.tex"
           if git diff --quiet -- $files; then
             echo "Generated files already match their sources; nothing to commit."
             exit 0

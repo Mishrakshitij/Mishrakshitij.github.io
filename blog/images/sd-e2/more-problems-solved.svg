@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264">
+<text x="2" y="24" font-size="20" font-weight="600" fill="#11213b">School math <tspan font-weight="400" fill="#56667e">(GSM8K)</tspan></text>
+<text x="2" y="64" font-size="18" font-weight="400" fill="#11213b">Before training</text>
+<rect x="2" y="75" width="360" height="30" rx="3" fill="#f3f6fb" stroke="#d9e1ec" stroke-width="1.5"/>
+<rect x="2" y="75" width="196.8" height="30" rx="3" fill="#a8c0df"/>
+<text x="189.8" y="96" font-size="18" font-weight="600" fill="#11213b" text-anchor="end">54.66%</text>
+<text x="2" y="142" font-size="18" font-weight="400" fill="#11213b">Points for more routes</text>
+<rect x="2" y="153" width="360" height="30" rx="3" fill="#f3f6fb" stroke="#d9e1ec" stroke-width="1.5"/>
+<rect x="2" y="153" width="289.9" height="30" rx="3" fill="#a8c0df"/>
+<text x="282.9" y="174" font-size="18" font-weight="600" fill="#11213b" text-anchor="end">80.52%</text>
+<text x="2" y="220" font-size="18" font-weight="400" fill="#11213b">Points for different routes</text>
+<rect x="2" y="231" width="360" height="30" rx="3" fill="#f3f6fb" stroke="#d9e1ec" stroke-width="1.5"/>
+<rect x="2" y="231" width="295.3" height="30" rx="3" fill="#1d5aa6"/>
+<text x="288.3" y="252" font-size="18" font-weight="600" fill="#ffffff" text-anchor="end">82.03%</text>
+<text x="398" y="24" font-size="20" font-weight="600" fill="#11213b">Competition math <tspan font-weight="400" fill="#56667e">(AIME)</tspan></text>
+<text x="398" y="64" font-size="18" font-weight="400" fill="#11213b">Before training</text>
+<rect x="398" y="75" width="360" height="30" rx="3" fill="#f3f6fb" stroke="#d9e1ec" stroke-width="1.5"/>
+<rect x="398" y="75" width="24.3" height="30" rx="3" fill="#a8c0df"/>
+<text x="431.3" y="96" font-size="18" font-weight="600" fill="#11213b">6.74%</text>
+<text x="398" y="142" font-size="18" font-weight="400" fill="#11213b">Points for more routes</text>
+<rect x="398" y="153" width="360" height="30" rx="3" fill="#f3f6fb" stroke="#d9e1ec" stroke-width="1.5"/>
+<rect x="398" y="153" width="35.5" height="30" rx="3" fill="#a8c0df"/>
+<text x="442.5" y="174" font-size="18" font-weight="600" fill="#11213b">9.87%</text>
+<text x="398" y="220" font-size="18" font-weight="400" fill="#11213b">Points for different routes</text>
+<rect x="398" y="231" width="360" height="30" rx="3" fill="#f3f6fb" stroke="#d9e1ec" stroke-width="1.5"/>
+<rect x="398" y="231" width="47.8" height="30" rx="3" fill="#1d5aa6"/>
+<text x="454.8" y="252" font-size="18" font-weight="600" fill="#11213b">13.28%</text>
+</svg>

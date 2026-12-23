@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 418">
+  <text x="20" y="38" font-size="20" fill="#11213b">Hidden notes that worked, out of 100</text>
+
+  <text x="20" y="86" font-size="19" font-weight="600" fill="#11213b">Practice in the chat is not enough</text>
+  <text x="20" y="120" font-size="18" fill="#11213b">in the chat</text>
+  <path d="M196 100H340.6a3 3 0 0 1 3 3V125a3 3 0 0 1-3 3H196Z" fill="#1d5aa6"/>
+  <text x="206" y="120.5" font-size="19" font-weight="600" fill="#ffffff">18</text>
+  <text x="20" y="154" font-size="18" fill="#11213b">in a looked-up page</text>
+  <path d="M196 134H627.6a3 3 0 0 1 3 3V159a3 3 0 0 1-3 3H196Z" fill="#b4482a"/>
+  <text x="206" y="154.5" font-size="19" font-weight="600" fill="#ffffff">53</text>
+
+  <text x="20" y="204" font-size="19" font-weight="600" fill="#11213b">Practice with looked-up pages helps there</text>
+  <text x="20" y="238" font-size="18" fill="#11213b">before practice</text>
+  <path d="M196 218H730.1a3 3 0 0 1 3 3V243a3 3 0 0 1-3 3H196Z" fill="#b4482a"/>
+  <text x="206" y="238.5" font-size="19" font-weight="600" fill="#ffffff">65.5</text>
+  <text x="20" y="272" font-size="18" fill="#11213b">after practice</text>
+  <path d="M196 252H243.0a3 3 0 0 1 3 3V277a3 3 0 0 1-3 3H196Z" fill="#1d5aa6"/>
+  <text x="206" y="272.5" font-size="19" font-weight="600" fill="#ffffff">6.1</text>
+
+  <text x="20" y="322" font-size="19" font-weight="600" fill="#11213b">Practice in two places helps in all four</text>
+  <text x="20" y="356" font-size="18" fill="#11213b">average before</text>
+  <path d="M196 336H629.2a3 3 0 0 1 3 3V361a3 3 0 0 1-3 3H196Z" fill="#b4482a"/>
+  <text x="206" y="356.5" font-size="19" font-weight="600" fill="#ffffff">53.2</text>
+  <text x="20" y="390" font-size="18" fill="#11213b">average after</text>
+  <path d="M196 370H307.0a3 3 0 0 1 3 3V395a3 3 0 0 1-3 3H196Z" fill="#1d5aa6"/>
+  <text x="206" y="390.5" font-size="19" font-weight="600" fill="#ffffff">13.9</text>
+</svg>

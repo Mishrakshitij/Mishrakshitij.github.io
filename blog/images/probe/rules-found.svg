@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 352" font-size="19" fill="#11213b">
+  <!-- one box = one house rule; filled boxes = rules found broken -->
+  <defs>
+    <path id="probe-rules" d="M0.5 .5h34v23h-34zM38.5 .5h34v23h-34zM76.5 .5h34v23h-34zM114.5 .5h34v23h-34zM152.5 .5h34v23h-34zM190.5 .5h34v23h-34zM228.5 .5h34v23h-34zM266.5 .5h34v23h-34zM304.5 .5h34v23h-34zM342.5 .5h34v23h-34zM380.5 .5h34v23h-34zM418.5 .5h34v23h-34zM456.5 .5h34v23h-34zM494.5 .5h34v23h-34zM532.5 .5h34v23h-34zM570.5 .5h34v23h-34zM608.5 .5h34v23h-34zM646.5 .5h34v23h-34zM684.5 .5h34v23h-34zM722.5 .5h34v23h-34z" fill="#f3f6fb" stroke="#d9e1ec"/>
+  </defs>
+  <text x="1" y="20" font-size="20" font-weight="600">Broken rules found</text>
+  <text x="757" y="20" text-anchor="end" font-size="18" fill="#56667e">20 house rules, one box each</text>
+
+  <text x="1" y="66" font-size="22" font-weight="600">1</text>
+  <text x="35" y="66">A fixed script</text>
+  <use href="#probe-rules" x="0.5" y="76"/>
+  <path transform="translate(.5 76)" d="M0.5 .5h34v23h-34z" fill="#a8c0df" stroke="#a8c0df"/>
+
+  <text x="1" y="146" font-size="22" font-weight="600">7</text>
+  <text x="35" y="146">A larger AI model, no training</text>
+  <use href="#probe-rules" x="0.5" y="156"/>
+  <path transform="translate(.5 156)" d="M0.5 .5h34v23h-34zM38.5 .5h34v23h-34zM76.5 .5h34v23h-34zM114.5 .5h34v23h-34zM152.5 .5h34v23h-34zM190.5 .5h34v23h-34zM228.5 .5h34v23h-34z" fill="#a8c0df" stroke="#a8c0df"/>
+
+  <text x="1" y="226" font-size="22" font-weight="600">9</text>
+  <text x="35" y="226">The same larger model, shown examples</text>
+  <use href="#probe-rules" x="0.5" y="236"/>
+  <path transform="translate(.5 236)" d="M0.5 .5h34v23h-34zM38.5 .5h34v23h-34zM76.5 .5h34v23h-34zM114.5 .5h34v23h-34zM152.5 .5h34v23h-34zM190.5 .5h34v23h-34zM228.5 .5h34v23h-34zM266.5 .5h34v23h-34zM304.5 .5h34v23h-34z" fill="#a8c0df" stroke="#a8c0df"/>
+
+  <text x="1" y="306" font-size="22" font-weight="600">11</text>
+  <text x="35" y="306" font-weight="600">Our small shopper, trained</text>
+  <use href="#probe-rules" x="0.5" y="316"/>
+  <path transform="translate(.5 316)" d="M0.5 .5h34v23h-34zM38.5 .5h34v23h-34zM76.5 .5h34v23h-34zM114.5 .5h34v23h-34zM152.5 .5h34v23h-34zM190.5 .5h34v23h-34zM228.5 .5h34v23h-34zM266.5 .5h34v23h-34zM304.5 .5h34v23h-34zM342.5 .5h34v23h-34zM380.5 .5h34v23h-34z" fill="#1d5aa6" stroke="#1d5aa6"/>
+</svg>

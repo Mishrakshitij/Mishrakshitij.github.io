@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 371">
+  <defs>
+    <g id="orbitselect-b-right"><circle r="10.5" fill="#1d5aa6"/><path d="M-4.571 0.3706L-1.482 3.582L4.571 -3.335" fill="none" stroke="#ffffff" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="orbitselect-b-wrong"><circle r="9.882" fill="#ffffff" stroke="#56667e" stroke-width="1.24"/><path d="M-3.212 -3.212L3.212 3.212M3.212 -3.212L-3.212 3.212" stroke="#56667e" stroke-width="1.73" stroke-linecap="round"/></g>
+  </defs>
+  <circle cx="27" cy="22" r="14" fill="#11213b"/>
+  <text x="27" y="28" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="50" y="20" font-size="18" font-weight="600" fill="#11213b">Ask 350 problems in four wordings,</text>
+  <text x="50" y="42" font-size="18" font-weight="600" fill="#11213b">with four tries at each wording</text>
+  <circle cx="469" cy="22" r="14" fill="#11213b"/>
+  <text x="469" y="28" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="492" y="20" font-size="18" font-weight="600" fill="#11213b">Take the two</text>
+  <text x="492" y="42" font-size="18" font-weight="600" fill="#11213b">least mixed</text>
+  <circle cx="627" cy="22" r="14" fill="#11213b"/>
+  <text x="627" y="28" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="650" y="20" font-size="18" font-weight="600" fill="#11213b">Pick 14,</text>
+  <text x="650" y="42" font-size="18" font-weight="600" fill="#11213b">skip the rest</text>
+  <text x="133" y="82" font-size="18" fill="#56667e" text-anchor="end">Wording</text>
+  <text x="180" y="82" font-size="18" fill="#56667e" text-anchor="middle">1</text>
+  <text x="246" y="82" font-size="18" fill="#56667e" text-anchor="middle">2</text>
+  <text x="312" y="82" font-size="18" fill="#56667e" text-anchor="middle">3</text>
+  <text x="378" y="82" font-size="18" fill="#56667e" text-anchor="middle">4</text>
+  <rect x="1.5" y="96" width="757" height="82" rx="6" fill="#f3f6fb"/>
+  <rect x="13" y="115" width="120" height="44" rx="5" fill="#dfe9f6"/>
+  <text x="73" y="143.5" font-size="19" font-weight="600" fill="#11213b" text-anchor="middle">3x + 5 = 20</text>
+  <rect x="151" y="108" width="58" height="58" rx="5" fill="#ffffff" stroke="#d9e1ec" stroke-width="1.5"/>
+  <use href="#orbitselect-b-right" x="167" y="124"/>
+  <use href="#orbitselect-b-wrong" x="193" y="124"/>
+  <use href="#orbitselect-b-right" x="167" y="150"/>
+  <use href="#orbitselect-b-wrong" x="193" y="150"/>
+  <rect x="217" y="108" width="58" height="58" rx="5" fill="#fbe3d6" stroke="#b4482a" stroke-width="2.5"/>
+  <use href="#orbitselect-b-right" x="233" y="124"/>
+  <use href="#orbitselect-b-right" x="259" y="124"/>
+  <use href="#orbitselect-b-right" x="233" y="150"/>
+  <use href="#orbitselect-b-right" x="259" y="150"/>
+  <rect x="283" y="108" width="58" height="58" rx="5" fill="#fbe3d6" stroke="#b4482a" stroke-width="2.5"/>
+  <use href="#orbitselect-b-wrong" x="299" y="124"/>
+  <use href="#orbitselect-b-wrong" x="325" y="124"/>
+  <use href="#orbitselect-b-wrong" x="299" y="150"/>
+  <use href="#orbitselect-b-wrong" x="325" y="150"/>
+  <rect x="349" y="108" width="58" height="58" rx="5" fill="#ffffff" stroke="#d9e1ec" stroke-width="1.5"/>
+  <use href="#orbitselect-b-right" x="365" y="124"/>
+  <use href="#orbitselect-b-wrong" x="391" y="124"/>
+  <use href="#orbitselect-b-wrong" x="365" y="150"/>
+  <use href="#orbitselect-b-right" x="391" y="150"/>
+  <path d="M416 137H437" stroke="#56667e" stroke-width="2" fill="none"/><path d="M435 130V144L447 137Z" fill="#56667e"/>
+  <rect x="455" y="108" width="58" height="58" rx="5" fill="#fbe3d6" stroke="#b4482a" stroke-width="2.5"/>
+  <use href="#orbitselect-b-right" x="471" y="124"/>
+  <use href="#orbitselect-b-right" x="497" y="124"/>
+  <use href="#orbitselect-b-right" x="471" y="150"/>
+  <use href="#orbitselect-b-right" x="497" y="150"/>
+  <rect x="521" y="108" width="58" height="58" rx="5" fill="#fbe3d6" stroke="#b4482a" stroke-width="2.5"/>
+  <use href="#orbitselect-b-wrong" x="537" y="124"/>
+  <use href="#orbitselect-b-wrong" x="563" y="124"/>
+  <use href="#orbitselect-b-wrong" x="537" y="150"/>
+  <use href="#orbitselect-b-wrong" x="563" y="150"/>
+  <text x="615" y="132" font-size="21" font-weight="600" fill="#11213b">Skip</text>
+  <text x="615" y="156" font-size="18" fill="#11213b">not mixed</text>
+  <rect x="1.5" y="192" width="757" height="82" rx="6" fill="#f3f6fb" stroke="#1d5aa6" stroke-width="2.5"/>
+  <rect x="13" y="211" width="120" height="44" rx="5" fill="#dfe9f6"/>
+  <text x="73" y="239.5" font-size="19" font-weight="600" fill="#11213b" text-anchor="middle">15% of 80</text>
+  <rect x="151" y="204" width="58" height="58" rx="5" fill="#ffffff" stroke="#d9e1ec" stroke-width="1.5"/>
+  <use href="#orbitselect-b-wrong" x="167" y="220"/>
+  <use href="#orbitselect-b-right" x="193" y="220"/>
+  <use href="#orbitselect-b-right" x="167" y="246"/>
+  <use href="#orbitselect-b-wrong" x="193" y="246"/>
+  <rect x="217" y="204" width="58" height="58" rx="5" fill="#ffffff" stroke="#1d5aa6" stroke-width="2.5"/>
+  <use href="#orbitselect-b-wrong" x="233" y="220"/>
+  <use href="#orbitselect-b-right" x="259" y="220"/>
+  <use href="#orbitselect-b-wrong" x="233" y="246"/>
+  <use href="#orbitselect-b-wrong" x="259" y="246"/>
+  <rect x="283" y="204" width="58" height="58" rx="5" fill="#ffffff" stroke="#d9e1ec" stroke-width="1.5"/>
+  <use href="#orbitselect-b-right" x="299" y="220"/>
+  <use href="#orbitselect-b-wrong" x="325" y="220"/>
+  <use href="#orbitselect-b-right" x="299" y="246"/>
+  <use href="#orbitselect-b-wrong" x="325" y="246"/>
+  <rect x="349" y="204" width="58" height="58" rx="5" fill="#ffffff" stroke="#1d5aa6" stroke-width="2.5"/>
+  <use href="#orbitselect-b-right" x="365" y="220"/>
+  <use href="#orbitselect-b-right" x="391" y="220"/>
+  <use href="#orbitselect-b-wrong" x="365" y="246"/>
+  <use href="#orbitselect-b-right" x="391" y="246"/>
+  <path d="M416 233H437" stroke="#56667e" stroke-width="2" fill="none"/><path d="M435 226V240L447 233Z" fill="#56667e"/>
+  <rect x="455" y="204" width="58" height="58" rx="5" fill="#ffffff" stroke="#1d5aa6" stroke-width="2.5"/>
+  <use href="#orbitselect-b-wrong" x="471" y="220"/>
+  <use href="#orbitselect-b-right" x="497" y="220"/>
+  <use href="#orbitselect-b-wrong" x="471" y="246"/>
+  <use href="#orbitselect-b-wrong" x="497" y="246"/>
+  <rect x="521" y="204" width="58" height="58" rx="5" fill="#ffffff" stroke="#1d5aa6" stroke-width="2.5"/>
+  <use href="#orbitselect-b-right" x="537" y="220"/>
+  <use href="#orbitselect-b-right" x="563" y="220"/>
+  <use href="#orbitselect-b-wrong" x="537" y="246"/>
+  <use href="#orbitselect-b-right" x="563" y="246"/>
+  <text x="615" y="228" font-size="21" font-weight="600" fill="#1d5aa6">Pick</text>
+  <text x="615" y="252" font-size="18" fill="#11213b">still mixed</text>
+  <rect x="1.5" y="288" width="757" height="82" rx="6" fill="#f3f6fb"/>
+  <rect x="13" y="307" width="120" height="44" rx="5" fill="#dfe9f6"/>
+  <text x="73" y="335.5" font-size="19" font-weight="600" fill="#11213b" text-anchor="middle">15% of 60</text>
+  <rect x="151" y="300" width="58" height="58" rx="5" fill="#ffffff" stroke="#1d5aa6" stroke-width="2.5"/>
+  <use href="#orbitselect-b-right" x="167" y="316"/>
+  <use href="#orbitselect-b-right" x="193" y="316"/>
+  <use href="#orbitselect-b-right" x="167" y="342"/>
+  <use href="#orbitselect-b-wrong" x="193" y="342"/>
+  <rect x="217" y="300" width="58" height="58" rx="5" fill="#ffffff" stroke="#d9e1ec" stroke-width="1.5"/>
+  <use href="#orbitselect-b-right" x="233" y="316"/>
+  <use href="#orbitselect-b-wrong" x="259" y="316"/>
+  <use href="#orbitselect-b-wrong" x="233" y="342"/>
+  <use href="#orbitselect-b-right" x="259" y="342"/>
+  <rect x="283" y="300" width="58" height="58" rx="5" fill="#ffffff" stroke="#1d5aa6" stroke-width="2.5"/>
+  <use href="#orbitselect-b-wrong" x="299" y="316"/>
+  <use href="#orbitselect-b-wrong" x="325" y="316"/>
+  <use href="#orbitselect-b-right" x="299" y="342"/>
+  <use href="#orbitselect-b-wrong" x="325" y="342"/>
+  <rect x="349" y="300" width="58" height="58" rx="5" fill="#ffffff" stroke="#d9e1ec" stroke-width="1.5"/>
+  <use href="#orbitselect-b-wrong" x="365" y="316"/>
+  <use href="#orbitselect-b-right" x="391" y="316"/>
+  <use href="#orbitselect-b-wrong" x="365" y="342"/>
+  <use href="#orbitselect-b-right" x="391" y="342"/>
+  <path d="M416 329H437" stroke="#56667e" stroke-width="2" fill="none"/><path d="M435 322V336L447 329Z" fill="#56667e"/>
+  <rect x="455" y="300" width="58" height="58" rx="5" fill="#ffffff" stroke="#1d5aa6" stroke-width="2.5"/>
+  <use href="#orbitselect-b-right" x="471" y="316"/>
+  <use href="#orbitselect-b-right" x="497" y="316"/>
+  <use href="#orbitselect-b-right" x="471" y="342"/>
+  <use href="#orbitselect-b-wrong" x="497" y="342"/>
+  <rect x="521" y="300" width="58" height="58" rx="5" fill="#ffffff" stroke="#1d5aa6" stroke-width="2.5"/>
+  <use href="#orbitselect-b-wrong" x="537" y="316"/>
+  <use href="#orbitselect-b-wrong" x="563" y="316"/>
+  <use href="#orbitselect-b-right" x="537" y="342"/>
+  <use href="#orbitselect-b-wrong" x="563" y="342"/>
+  <text x="615" y="324" font-size="21" font-weight="600" fill="#11213b">Skip</text>
+  <text x="615" y="348" font-size="18" fill="#11213b">near copy</text>
+</svg>

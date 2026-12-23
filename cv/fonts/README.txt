@@ -1,18 +1,7 @@
-Font sources and licenses
+Fonts of the CV, the same families as on the website. All files are Adobe's own releases, unmodified, under the
+SIL Open Font License 1.1 (SourceSans3-OFL.txt, SourceSerif4-OFL.txt).
 
-Cabin: SIL Open Font License 1.1; see Cabin-OFL.txt.
-Original variable font from the official Google Fonts repository:
-https://github.com/google/fonts/blob/main/ofl/cabin/Cabin%5Bwdth%2Cwght%5D.ttf
-Git blob SHA: 27f71b39824edcb34aada65f74f23c65a6cd32e2
-Cabin-Regular.ttf and Cabin-Bold.ttf are static instances made with fontTools
-at width 100 and weights 400 and 700. The original is Cabin-Variable.ttf.
+Source Sans 3 (text):     https://github.com/adobe-fonts/source-sans, branch release, folder TTF
+Source Serif 4 (headings): https://github.com/adobe-fonts/source-serif, branch release, folder TTF
 
-Crimson Text: SIL Open Font License 1.1; see CrimsonText-OFL.txt.
-Unmodified regular, bold, italic, and bold italic fonts from:
-https://github.com/google/fonts/tree/main/ofl/crimsontext
-
-Crimson Text is the body-font substitute for Cochineal. CTAN describes
-Cochineal as a fork of the Crimson Roman, Italic, Bold, and BoldItalic fonts:
-https://ctan.org/pkg/cochineal
-
-Retrieved 2026-09-12.
+Retrieved 2026-12-23.

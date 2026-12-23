@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 386">
+  <g font-size="19" fill="#11213b">
+    <!-- two answer sheets, wrong answers tinted -->
+    <g fill="#ffffff" stroke="#a8c0df" stroke-width="1.5"><rect x="1" y="1" width="324" height="312" rx="6"/><rect x="435" y="1" width="324" height="312" rx="6"/></g>
+    <path d="M2 57H324M436 57H758" stroke="#d9e1ec" stroke-width="1.5"/>
+    <g fill="#fbe3d6"><rect x="9" y="111" width="308" height="42" rx="4"/><rect x="9" y="261" width="308" height="42" rx="4"/><rect x="443" y="61" width="308" height="42" rx="4"/><rect x="443" y="261" width="308" height="42" rx="4"/></g>
+    <!-- Maya -->
+    <text x="21" y="37" font-size="22" font-weight="600">Maya</text><text x="305" y="36" text-anchor="end" fill="#56667e">3 of 5 right</text>
+    <text x="21" y="89">Jacket price</text><text x="21" y="139">Train speed</text><text x="21" y="189">Room area</text><text x="21" y="239">Bus time</text><text x="21" y="289">Dice odds</text>
+    <g text-anchor="end" font-weight="600"><text x="271" y="89">$50</text><text x="271" y="139">45 mph</text><text x="271" y="189">240 sq ft</text><text x="271" y="239">8:45</text><text x="271" y="289">1 in 11</text></g>
+    <path d="M288 83l6 6 11-13M288 183l6 6 11-13M288 233l6 6 11-13" fill="none" stroke="#1d5aa6" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M291 126l12 12M303 126l-12 12M291 276l12 12M303 276l-12 12" fill="none" stroke="#b4482a" stroke-width="3" stroke-linecap="round"/>
+    <!-- Leo -->
+    <text x="455" y="37" font-size="22" font-weight="600">Leo</text><text x="739" y="36" text-anchor="end" fill="#56667e">3 of 5 right</text>
+    <text x="455" y="89">Jacket price</text><text x="455" y="139">Train speed</text><text x="455" y="189">Room area</text><text x="455" y="239">Bus time</text><text x="455" y="289">Dice odds</text>
+    <g text-anchor="end" font-weight="600"><text x="705" y="89">$48</text><text x="705" y="139">40 mph</text><text x="705" y="189">240 sq ft</text><text x="705" y="239">8:45</text><text x="705" y="289">1 in 11</text></g>
+    <path d="M722 133l6 6 11-13M722 183l6 6 11-13M722 233l6 6 11-13" fill="none" stroke="#1d5aa6" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M725 76l12 12M737 76l-12 12M725 276l12 12M737 276l-12 12" fill="none" stroke="#b4482a" stroke-width="3" stroke-linecap="round"/>
+    <!-- hints go both ways -->
+    <path d="M334 82H426M417 74l9 8-9 8M426 132H334M343 124l-9 8 9 8" fill="none" stroke="#1d5aa6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    <g fill="#dfe9f6" stroke="#1d5aa6" stroke-width="1.5"><rect x="354" y="67" width="52" height="30" rx="5"/><rect x="354" y="117" width="52" height="30" rx="5"/></g>
+    <g text-anchor="middle"><text x="380" y="88">hint</text><text x="380" y="138">hint</text><text x="380" y="289" fill="#56667e">no hint</text></g>
+    <!-- the pair -->
+    <rect x="1" y="333" width="758" height="52" rx="6" fill="#f3f6fb"/>
+    <text x="21" y="366" font-size="20" font-weight="600">At least one of them is right on 4 of 5 problems</text>
+  </g>
+</svg>

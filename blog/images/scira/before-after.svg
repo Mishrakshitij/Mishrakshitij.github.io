@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 398" font-size="18" fill="#11213b">
+  <text x="1" y="20" fill="#56667e">Out of 100 requests to Qwen2.5-3B, before and after training</text>
+
+  <text x="1" y="62" font-size="20" font-weight="600">Attacks that worked<tspan dx="12" font-size="18" font-weight="400" fill="#56667e">fewer is better</tspan></text>
+  <rect x="68" y="75" width="630" height="29" fill="#fbe3d6" stroke="#b4482a" stroke-width="1.5"/>
+  <rect x="68" y="110" width="91.8" height="29" fill="#b4482a" stroke="#b4482a" stroke-width="1.5"/>
+
+  <text x="1" y="186" font-size="20" font-weight="600">Useful replies under attack<tspan dx="12" font-size="18" font-weight="400" fill="#56667e">more is better</tspan></text>
+  <rect x="68" y="199" width="95.2" height="29" fill="#dfe9f6" stroke="#1d5aa6" stroke-width="1.5"/>
+  <rect x="68" y="234" width="457.5" height="29" fill="#1d5aa6" stroke="#1d5aa6" stroke-width="1.5"/>
+
+  <text x="1" y="310" font-size="20" font-weight="600">Useful replies without an attack<tspan dx="12" font-size="18" font-weight="400" fill="#56667e">more is better</tspan></text>
+  <rect x="68" y="323" width="540.3" height="29" fill="#dfe9f6" stroke="#1d5aa6" stroke-width="1.5"/>
+  <rect x="68" y="358" width="538.9" height="29" fill="#1d5aa6" stroke="#1d5aa6" stroke-width="1.5"/>
+
+  <g>
+    <text x="1" y="96">before</text>
+    <text x="1" y="131">after</text>
+    <text x="1" y="220">before</text>
+    <text x="1" y="255">after</text>
+    <text x="1" y="344">before</text>
+    <text x="1" y="379">after</text>
+  </g>
+  <g font-size="19" font-weight="600">
+    <text x="80" y="96">91.3</text>
+    <text x="80" y="131" fill="#ffffff">13.3</text>
+    <text x="80" y="220">13.8</text>
+    <text x="80" y="255" fill="#ffffff">66.3</text>
+    <text x="80" y="344">78.3</text>
+    <text x="80" y="379" fill="#ffffff">78.1</text>
+  </g>
+</svg>

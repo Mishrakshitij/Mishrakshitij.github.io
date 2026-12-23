@@ -2,6 +2,7 @@
   {
     "id": "selection-not-learning",
     "title": "Selection Is Not Learning: Choosing Model Futures",
+    "summary": "Shows how a model that trains itself can test each update, keep only those that help, and still reuse good solutions from the rest.",
     "year": 2027,
     "venue": "ICLR 2027",
     "venueGroup": "ICLR",
@@ -35,6 +36,7 @@
   {
     "id": "shiftwm",
     "title": "ShiftWM: World Models that Move What They Saw",
+    "summary": "Predicts what a robot’s camera will see next by moving what it has already seen and adding only what is new.",
     "year": 2027,
     "venue": "ICLR 2027",
     "venueGroup": "ICLR",
@@ -63,6 +65,7 @@
   {
     "id": "scira",
     "title": "SCIRA: Pair-Free Defense Against Indirect Prompt Injection",
+    "summary": "Trains a model to resist instructions hidden in the text it reads by scoring its own sampled answers, with no curated pairs of safe and unsafe replies.",
     "year": 2027,
     "venue": "AAAI 2027",
     "venueGroup": "AAAI",
@@ -91,11 +94,12 @@
       }
     ],
     "url": null,
-    "code": null
+    "code": "https://github.com/MATTKYang/SCIRA"
   },
   {
     "id": "orbitselect",
     "title": "OrbitSelect: Robust Data Selection over Prompt-Equivalence Orbits for Reinforcement Learning with Verifiable Rewards",
+    "summary": "Picks training problems that stay useful when the prompt is reworded, so that reinforcement learning works from very few examples.",
     "year": 2027,
     "venue": "AAAI 2027",
     "venueGroup": "AAAI",
@@ -139,16 +143,17 @@
       }
     ],
     "url": null,
-    "code": null
+    "code": "https://github.com/MATTKYang/OrbitSelect"
   },
   {
     "id": "probe",
     "title": "PROBE: Learning to Audit Policy Compliance in Tool-Using LLM Agents",
+    "summary": "Trains a small model to play a realistic customer and uncover policy violations in agents that use tools.",
     "year": 2026,
     "venue": "NeurIPS 2026",
     "venueGroup": "NeurIPS",
     "kind": "conference",
-    "status": "accepted",
+    "status": "published",
     "authors": [
       {
         "name": "Kshitij Mishra",
@@ -171,17 +176,18 @@
         "first": false
       }
     ],
-    "url": null,
+    "url": "https://arxiv.org/abs/2610.22124",
     "code": "https://github.com/Mishrakshitij/PROBE"
   },
   {
     "id": "tracer",
     "title": "TRACER: Trace-Regularized Training Against Indirect Prompt Injection",
+    "summary": "Trains a model against hidden instructions in the different places they can arrive, such as retrieved pages and tool outputs.",
     "year": 2026,
     "venue": "Findings of EMNLP 2026",
     "venueGroup": "Findings of EMNLP",
     "kind": "conference",
-    "status": "accepted",
+    "status": "published",
     "authors": [
       {
         "name": "Kshitij Mishra",
@@ -205,11 +211,12 @@
   {
     "id": "core",
     "title": "CoRe: Collaborative Reasoning via Cross Teaching",
+    "summary": "When one model solves a problem that another gets wrong, its hint becomes a training signal for the other.",
     "year": 2026,
     "venue": "ICML 2026",
     "venueGroup": "ICML",
     "kind": "conference",
-    "status": "accepted",
+    "status": "published",
     "authors": [
       {
         "name": "Kshitij Mishra",
@@ -243,6 +250,7 @@
   {
     "id": "sd-e2",
     "title": "SD-E²: Semantic Exploration for Reasoning Under Token Budgets",
+    "summary": "Teaches small language models to explore different reasoning strategies and reinforces the ones that work.",
     "year": 2026,
     "venue": "Findings of EACL 2026",
     "venueGroup": "Findings of EACL",
