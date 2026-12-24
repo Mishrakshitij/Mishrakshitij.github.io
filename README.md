@@ -2,7 +2,7 @@
 
 Personal academic website for Kshitij Mishra, Postdoctoral Associate at MBZUAI.
 
-The site has a home page, publications, a blog, patents and the CV. CAST, short for Consistent, Adaptive, Strategic and Trustworthy, names the four aims of the research, and the figure on the home page shows them around one learning agent.
+The site has a home page, publications, a blog, patents and the CV. CAST, short for Consistent, Adaptive, Strategic and Trustworthy, names the four aims of the research, and the figure on the home page shows them around one learning agent. The menu bar shows the same figure in small.
 
 ## Website
 
