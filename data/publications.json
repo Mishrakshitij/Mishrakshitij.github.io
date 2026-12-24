@@ -205,13 +205,12 @@
         "first": false
       }
     ],
-    "url": "https://arxiv.org/abs/2610.19133",
+    "url": "https://aclanthology.org/2026.findings-emnlp.2124/",
     "code": "https://github.com/Mishrakshitij/TRACER",
     "cite": {
       "pages": "45279--45296",
       "publisher": "Association for Computational Linguistics",
-      "doi": "10.18653/2026.findings-emnlp.2124",
-      "url": "https://aclanthology.org/2026.findings-emnlp.2124/"
+      "doi": "10.18653/2026.findings-emnlp.2124"
     }
   },
   {
@@ -250,15 +249,14 @@
         "first": false
       }
     ],
-    "url": "https://arxiv.org/abs/2601.21600",
+    "url": "https://proceedings.mlr.press/v306/mishra26a.html",
     "code": "https://github.com/Mishrakshitij/CoRe",
     "cite": {
       "booktitle": "Proceedings of the 43rd International Conference on Machine Learning",
       "series": "Proceedings of Machine Learning Research",
       "volume": "306",
       "pages": "89173--89192",
-      "publisher": "PMLR",
-      "url": "https://proceedings.mlr.press/v306/mishra26a.html"
+      "publisher": "PMLR"
     }
   },
   {
