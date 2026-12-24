@@ -7,7 +7,7 @@ The home page is `index.html`. Its parts, from top to bottom:
   `intro-head`; the paragraphs in `intro-text`; the photo; and below it, in `intro-cv`, experience, education, honors and
   fellowships.
 - **Research**: the CAST figure and one block per aim (`aim-c`, `aim-a`, `aim-s`, `aim-t`), each with a sentence and
-  papers linked by their id in `data/publications.json`. Below them, "Questions I work on now" and "Where this is going".
+  papers linked by their id in `data/publications.json`. Below them, "Current questions" and "Where this is going".
 - **Recent papers**: filled by `scripts/build_publications.py` with the first eight records of
   `data/publications.json`. Do not edit it by hand; add a `summary` to a record to change its sentence.
 - **The Sanskrit line** with its small loop.
