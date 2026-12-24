@@ -310,7 +310,7 @@ button,input,select{font:inherit;color:inherit}
 .author-card img{width:72px;height:72px;object-fit:cover;border-radius:50%}
 .author-card p{font-size:17px;line-height:1.5}
 .cite summary{cursor:pointer;font-weight:600;color:var(--ink)}
-.cite pre{overflow-x:auto;margin-top:10px;background:var(--band);padding:14px 16px;border-radius:4px;font:15px/1.5 var(--mono)}
+.cite pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px;background:var(--band);padding:14px 16px;border-radius:4px;font:14px/1.5 var(--mono)}
 .cite button{margin-top:8px;border:1px solid var(--line);background:#fff;border-radius:4px;padding:5px 14px;cursor:pointer;font-weight:600}
 .post-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 28px;font-weight:600}
 .post-nav span{display:block;font-weight:400;color:var(--soft);font-size:16px}

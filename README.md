@@ -84,7 +84,9 @@ Everything on the publications page is computed from the records: the total, the
 - `venue`: the exact venue as cited, e.g. `NeurIPS 2026`, `Findings of EMNLP 2026`, or a journal name. The tag is the venue without its year (`NeurIPS`); set `venueGroup` to choose a different tag, e.g. a journal abbreviation such as `IEEE TCSS`.
 - `kind`: `conference`, `journal`, or `workshop`. `status`: `published` or `accepted`; accepted papers are marked "To appear" until you set them to `published`, and work under review stays off the site.
 - `first` marks the first listed author; `coFirst` marks explicitly documented equal contributions. Both default to false.
-- Optional: `summary` (one plain sentence, shown under the title), `metadata` (journal volume and pages), `url` (paper link), `code` (repository link), `cvLabel` (a short journal name for the CV's left column, e.g. `Neurocomp.`).
+- Optional: `summary` (one plain sentence, shown under the title), `metadata` (journal volume and pages), `url` (paper link), `code` (repository link), `cvLabel` (a short journal name for the CV's left column, e.g. `Neurocomp.`), `cite` (what the official record adds to the citation, e.g. `{"pages": "89173--89192", "volume": "306", "publisher": "PMLR"}`).
+
+A blog post that explains a paper ends with the citation of that paper, with all its authors, made from the same record.
 
 Tags combine main-conference and Findings papers under the conference name and group IEEE Transactions journals under IEEE Txns.; IEEE SMC remains a separate conference. `VENUE_ORDER` at the top of `scripts/build_publications.py` sets the tag order; unlisted venues follow automatically. The website prints Kshitij Mishra in bold and an asterisk after authors who share first authorship. The CV uses the same records for its publication lists and counts. **Recent papers** on the home page shows the first eight records, so a new paper at the top of the file appears there by itself.
 

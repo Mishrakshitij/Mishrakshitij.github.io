@@ -53,6 +53,8 @@ def validate(records):
         for key in ('url', 'code'):
             if pub.get(key) and not str(pub[key]).startswith(('https://', 'http://')):
                 problems.append(f'{where}: {key} must be a full http(s) link or null')
+        if not isinstance(pub.get('cite') or {}, dict):
+            problems.append(f'{where}: cite must hold named fields, e.g. {{"pages": "1--12"}}')
     if problems:
         raise SystemExit('Cannot build publications.html:\n  - ' + '\n  - '.join(problems))
 

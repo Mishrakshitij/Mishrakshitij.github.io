@@ -11,11 +11,12 @@
   let selectedVenue = 'all';
 
   function filter() {
-    const query = search.value.trim().toLocaleLowerCase();
+    const plain = text => text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();   // Takac finds Takáč, SD-E2 finds SD-E²
+    const query = plain(search.value.trim());
     let count = 0;
     papers.forEach(paper => {
       const matchesVenue = selectedVenue === 'all' || paper.dataset.venue === selectedVenue;
-      const matchesText = !query || paper.textContent.toLocaleLowerCase().includes(query);
+      const matchesText = !query || plain(paper.textContent).includes(query);
       paper.hidden = !(matchesVenue && matchesText);
       if (!paper.hidden) count++;
     });

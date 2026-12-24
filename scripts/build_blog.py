@@ -18,6 +18,7 @@ import json
 import re
 import shutil
 import sys
+import unicodedata
 
 import markdown
 from latex2mathml.converter import convert as latex_to_mathml
@@ -221,6 +222,39 @@ def paper_box(paper, prefix):
             f'<p>{authors_html(paper)}{note}</p><p>{escape(paper["venue"])}</p><p class="paper-links">{links}</p></aside>')
 
 
+# The full names of venues, for citations. A record in data/publications.json can say more in its `cite` part.
+PROCEEDINGS = {'NeurIPS': 'Advances in Neural Information Processing Systems', 'ICML': 'International Conference on Machine Learning',
+               'ICLR': 'International Conference on Learning Representations', 'AAAI': 'Proceedings of the AAAI Conference on Artificial Intelligence'}
+ACCENTS = {'\u0300': '`', '\u0301': "'", '\u0302': '^', '\u0303': '~', '\u0308': '"', '\u030c': 'v', '\u0327': 'c'}
+
+
+def bibtex_text(text):
+    """Accents as commands, a raised 2 as maths and & escaped, so that every version of BibTeX can read the text."""
+    text = re.sub('([A-Za-z])([\u0300-\u036f])', lambda m: f'{{\\{ACCENTS[m[2]]}{{{m[1]}}}}}' if m[2] in ACCENTS else m[0], unicodedata.normalize('NFD', text))
+    return unicodedata.normalize('NFC', text).replace('²', '$^2$').replace('&', r'\&')
+
+
+def paper_citation(paper):
+    """The explained paper in BibTeX, with all its authors in their order."""
+    venue = re.sub(r'\s*\d{4}$', '', paper['venue'])
+    short = venue.removeprefix('Findings of ')
+    if paper['kind'] == 'journal':
+        kind, place = 'article', {'journal': venue}
+    elif venue != short:
+        kind, place = 'inproceedings', {'booktitle': f'Findings of the Association for Computational Linguistics: {short} {paper["year"]}'}
+    else:
+        kind, place = 'inproceedings', {'booktitle': PROCEEDINGS.get(venue, venue)}
+    names = [a['name'].rsplit(' ', 1) for a in paper['authors']]
+    # braces keep the capitals inside names such as CoRe or LLM, whatever the citation style does to a title
+    title = re.sub(r'[^\s:,]+', lambda m: f'{{{m[0]}}}' if any(re.search(r'.[A-Z]', part) for part in m[0].split('-')) else m[0], paper['title'])
+    fields = {'title': bibtex_text(title), 'author': ' and\n               '.join(bibtex_text(', '.join(reversed(name))) for name in names), **place,
+              'series': None, 'volume': None, 'pages': None, 'year': paper['year'], 'publisher': None, 'doi': None, 'url': paper.get('url')}
+    fields.update(paper.get('cite') or {})
+    plain = unicodedata.normalize('NFKD', f'{names[0][-1]}{paper["year"]}{paper["title"].split()[0]}').lower()
+    lines = ',\n'.join(f'  {name:<9} = {{{value}}}' for name, value in fields.items() if value)
+    return f'@{kind}{{{re.sub("[^a-z0-9]", "", plain)},\n{lines}\n}}'
+
+
 def post_page(post, posts, papers, prefix):
     html, headings, minutes = post['html'], post['headings'], post['minutes']
     url = f'{SITE}blog/{post["slug"]}/'
@@ -240,13 +274,13 @@ def post_page(post, posts, papers, prefix):
         related = f'<div class="post-papers"><h2>Papers behind this post</h2><ul>{links}</ul></div>' if links else ''
     box = paper_box(papers[post['explains']], prefix) if post['explains'] else ''
     key = re.sub(r'[^a-z0-9]', '', post['slug'])[:24]
-    bib = f'''@misc{{mishra{post["date"][:4]}{key},
+    cite, bib = ('Cite the paper', paper_citation(papers[post['explains']])) if post['explains'] else ('Cite this post', f'''@misc{{mishra{post["date"][:4]}{key},
   author = {{Mishra, Kshitij}},
   title  = {{{post["title"]}}},
   year   = {{{post["date"][:4]}}},
   month  = {{{date.fromisoformat(post["date"]):%b}}},
   url    = {{{url}}}
-}}'''
+}}''')
     draft = '<span>Draft, not published</span>' if post['draft'] else ''
     return MARK + '\n' + head + f'''  <main id="main" class="post container">
     <article>
@@ -261,7 +295,7 @@ def post_page(post, posts, papers, prefix):
         <footer class="post-end">
           {related}
           <div class="author-card"><img src="{prefix}assets/kshitij-mishra-small.webp" alt="" width="72" height="72" loading="lazy"><div><strong>{AUTHOR}</strong><p>Postdoctoral researcher at MBZUAI, working on AI agents that keep learning and stay trustworthy. <a href="{prefix}index.html#about">More about me</a>, or <a href="mailto:kshitij.mishra@mbzuai.ac.ae">write to me</a> about this post.</p></div></div>
-          <details class="cite"><summary>Cite this post</summary><pre id="bibtex">{escape(bib)}</pre><button type="button" data-copy="#bibtex">Copy</button></details>
+          <details class="cite"><summary>{cite}</summary><pre id="bibtex">{escape(bib)}</pre><button type="button" data-copy="#bibtex">Copy</button></details>
           {f'<nav class="post-nav" aria-label="More posts">{nav}</nav>' if nav else ''}
         </footer>
       </div>
