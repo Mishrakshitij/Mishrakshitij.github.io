@@ -85,7 +85,7 @@ button,input,select{font:inherit;color:inherit}
 .band{background:var(--band);border-block:1px solid var(--line);padding-block:clamp(48px,6vw,78px)}
 .section-lead{margin-top:12px;max-width:62ch;font-size:19px}
 .cast-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px) minmax(0,1fr);grid-template-areas:'c figure a' 't figure s';gap:38px 46px;margin-top:40px}
-.cast-figure{grid-area:figure;align-self:center}
+.cast-figure{grid-area:figure;align-self:center;position:relative}
 .aim-c{grid-area:c}.aim-a{grid-area:a}.aim-s{grid-area:s;align-self:end}.aim-t{grid-area:t;align-self:end}
 .aim h3{font-size:25px}
 .aim p{margin-top:6px;font-size:17px;line-height:1.5}
@@ -105,21 +105,54 @@ button,input,select{font:inherit;color:inherit}
   .cast-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:'figure' 'c' 'a' 's' 't';gap:28px}
   .questions{grid-template-columns:1fr}
 }
-/* the CAST figure (scripts/cast_figure.py) */
-.cast{display:block;width:100%;height:auto}
-.cast text{text-anchor:middle}
+/* The two rings: the CAST figure, and curiosity beside the Sanskrit line (scripts/cast_figure.py) */
+.ring{display:block;width:100%;height:auto;--turn:7.6s;--swell:1.18;--stay:1.08;--halo:1.6}
+.ring text{text-anchor:middle}
+.ring-base path{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ring-node circle{fill:var(--ink)}
+.ring-word{font:650 17px var(--sans);fill:var(--ink)}
+.cast .ring-node text{font:600 32px var(--serif);fill:#fff}
 .cast-links{fill:none;stroke:#9fb5d2;stroke-width:.9}
-.cast-loop path{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cast-outer circle{fill:#fff;stroke:var(--blue);stroke-width:1.7}
 .cast-inner circle{fill:var(--blue)}
 .cast-core circle{fill:#fff;stroke:var(--ink);stroke-width:1.8}
 .cast-core text{font:650 16px var(--sans);fill:var(--ink)}
-.cast-aims circle{fill:var(--ink)}
-.cast-aims text{font:600 32px var(--serif);fill:#fff}
-.cast-aims .cast-name{font:650 17px var(--sans);fill:var(--ink)}
-.cast-signals path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:9 200;stroke-dashoffset:9;opacity:0}
-@media (prefers-reduced-motion:no-preference){.cast.is-seen .cast-signals path{animation:signal 1.5s ease-in-out calc(.3s + var(--i)*.8s) both}}
-@keyframes signal{0%{stroke-dashoffset:9;opacity:0}12%,86%{opacity:1}to{stroke-dashoffset:-100;opacity:0}}
+.curiosity{--swell:1.7;--stay:1.3;--halo:2.7}
+.curiosity .to-left{text-anchor:end}
+.curiosity .to-right{text-anchor:start}
+/* Their motion never ends: a node lights up and swells, and a line runs on to the next one. In CAST the node also sends a signal
+   to the agent in the middle. A turn has four steps; --i is the number of the node, so each one starts a step after the last. */
+.ring-run path,.cast-signals path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ring-run,.ring-halo,.cast-signals path{opacity:0}
+.ring-halo{fill:var(--blue)}
+.ring-line{stroke-dasharray:100;stroke-dashoffset:100}
+.ring-tip{transform-origin:50% 50%}
+.cast-signals path{stroke-dasharray:9 200;stroke-dashoffset:9}
+@media (prefers-reduced-motion:no-preference){
+  .is-moving :where(.ring-node,.ring-node circle,.ring-word,.ring-halo,.ring-run,.ring-line,.ring-tip,.ring-mark,.cast-signals path){animation:var(--turn) linear calc(var(--i)*var(--turn)/4) infinite var(--play,running)}
+  .is-moving .ring-node{animation-name:node-swell}
+  .is-moving .ring-node circle,.is-moving .ring-word{animation-name:node-light}
+  .is-moving .ring-halo{animation-name:node-halo}
+  .is-moving .ring-run{animation-name:line-show}
+  .is-moving .ring-line{animation-name:line-draw}
+  .is-moving .ring-tip{animation-name:line-tip}
+  .is-moving .ring-mark{animation-name:mark-fade}
+  .is-moving .cast-signals path{animation-name:signal}
+}
+.is-paused{--play:paused}
+.ring-pause{position:absolute;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--soft);cursor:pointer}
+.ring-pause:hover{color:var(--blue)}
+.ring-pause svg{width:14px;height:14px;fill:currentColor}
+.cast-figure .ring-pause{right:0;bottom:0}
+.curiosity-figure .ring-pause{left:calc(50% - 18px);top:calc(50% - 18px)}
+@keyframes node-swell{0%{transform:scale(1);animation-timing-function:ease-out}3.5%{transform:scale(var(--swell));animation-timing-function:ease-in-out}7.5%{transform:scale(var(--stay))}25%{transform:scale(var(--stay));animation-timing-function:ease-in-out}31%,to{transform:scale(1)}}
+@keyframes node-light{0%{fill:var(--ink)}2.5%,25%{fill:var(--blue)}32%,to{fill:var(--ink)}}
+@keyframes node-halo{0%{transform:scale(1);opacity:.32;animation-timing-function:ease-out}11%,to{transform:scale(var(--halo));opacity:0}}
+@keyframes line-show{0%,6%{opacity:0}7%,25%{opacity:1}30%,to{opacity:0}}
+@keyframes line-draw{0%,6%{stroke-dashoffset:100;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}25%,to{stroke-dashoffset:0}}
+@keyframes line-tip{0%,6%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.45,.05,.55,.95)}25%,to{transform:rotate(var(--span))}}
+@keyframes mark-fade{0%,5%{opacity:1}9%,26%{opacity:0}32%,to{opacity:1}}  /* the still arrow head makes way for the moving one */
+@keyframes signal{0%,2%{stroke-dashoffset:9;opacity:0;animation-timing-function:ease-in-out}5%,18%{opacity:1}21%,to{stroke-dashoffset:-100;opacity:0}}
 
 /* ---------- Home: papers, quote ---------- */
 .home-section{padding-block:clamp(46px,6vw,74px)}
@@ -137,15 +170,11 @@ button,input,select{font:inherit;color:inherit}
 .paper-links,.archive-links{display:flex;gap:20px;margin-top:6px;font-weight:600;font-size:17px}
 .paper-note{margin-top:12px;color:var(--soft);font-size:16px}
 @media (max-width:680px){.papers li{grid-template-columns:minmax(0,1fr)}}
-.quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:30px 56px;align-items:center}
+.quote{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:34px 56px;align-items:center}
 .quote p:first-child{font-family:'Tiro Devanagari Sanskrit',serif;font-size:clamp(23px,2.4vw,27px);line-height:1.55;color:var(--ink)}
 .quote p+p{margin-top:8px;max-width:58ch}
-.loop{display:block;width:100%;height:auto}
-.loop-line{fill:none;stroke:var(--blue);stroke-width:1.6}
-.loop-head{fill:none;stroke:var(--blue);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.loop-dots circle{fill:var(--ink)}
-.loop-words text{font:600 17px var(--sans);fill:var(--ink);text-anchor:middle}
-@media (max-width:900px){.quote{grid-template-columns:minmax(0,1fr)}.loop{max-width:430px}}
+.curiosity-figure{position:relative}
+@media (max-width:900px){.quote{grid-template-columns:minmax(0,1fr)}.curiosity-figure{max-width:340px}}
 .site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;padding-block:28px 44px;border-top:1px solid var(--line);font-size:16px;color:var(--soft)}
 .site-footer p:nth-child(2){display:flex;flex-wrap:wrap;gap:4px 24px}
 
@@ -287,4 +316,4 @@ button,input,select{font:inherit;color:inherit}
 .post-nav span{display:block;font-weight:400;color:var(--soft);font-size:16px}
 @media (max-width:1100px){.post-layout{grid-template-columns:minmax(0,1fr);width:min(740px,100%);margin-inline:auto}.post-toc,.post-body,.post-end{grid-column:1}.post-toc{position:static;width:auto;margin-bottom:30px;padding-bottom:22px;border-bottom:1px solid var(--line);justify-self:stretch}}
 @media (max-width:620px){.post-body{font-size:18.5px}}
-@media print{.site-header,.site-footer,.post-toc,.post-nav{display:none}}
+@media print{.ring *{animation:none!important}.ring-pause,.site-header,.site-footer,.post-toc,.post-nav{display:none}}

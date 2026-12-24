@@ -10,11 +10,15 @@ The home page is `index.html`. Its parts, from top to bottom:
   papers linked by their id in `data/publications.json`. Below them, "Current questions" and "Where this is going".
 - **Recent papers**: filled by `scripts/build_publications.py` with the first eight records of
   `data/publications.json`. Do not edit it by hand; add a `summary` to a record to change its sentence.
-- **The Sanskrit line** with its small loop.
+- **The Sanskrit line**, and beside it the ring from curiosity to learning, experience and innovation.
 
-The CAST figure is drawn by `scripts/cast_figure.py`. Run it after changing it; it rewrites the part of `index.html`
-between the `cast:start` and `cast:end` comments, and `assets/cast-symbol.svg`, the same figure in small for the menu bar.
-Its signals run through the network once, when the figure first comes into view, and then it stays still.
+Both rings, CAST and curiosity, are drawn by `scripts/cast_figure.py`. Run it after changing it; it rewrites the parts of
+`index.html` between the `cast:start` and `cast:end` and the `curiosity:start` and `curiosity:end` comments, and
+`assets/cast-symbol.svg`, the CAST figure in small for the menu bar.
+
+The rings move without end: a line runs from one node to the next, and the node it reaches lights up and swells. In CAST the
+node also sends a signal to the agent in the middle. `--turn` in `styles.css` is the time for one full turn. A ring moves only
+while it is on screen, the small button in it pauses both, and neither moves for visitors whose system asks for less motion.
 
 The publications, patents and blog pages copy the header and footer from `index.html`. After changing the menu, run
 `build_publications.py`, `build_patents.py` and `build_blog.py`, or push: the GitHub Actions run them.

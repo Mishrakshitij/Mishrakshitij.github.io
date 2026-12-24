@@ -216,7 +216,7 @@ def paper_box(paper, prefix):
     """The paper that a post explains: title, authors, venue and links."""
     from build_publications import authors_html, links_html
     note = ' <span>* Equal contribution</span>' if '*' in authors_html(paper) else ''
-    links = links_html({**paper, 'post': None}) + f'<a href="{prefix}publications.html#{escape(paper["id"])}">In my publications</a>'
+    links = links_html({**paper, 'post': None}) + f'<a href="{prefix}publications.html#{escape(paper["id"])}">In publications</a>'
     return (f'<aside class="paper-box" aria-label="The paper"><p class="paper-box-label">The paper</p><p class="paper-box-title">{escape(paper["title"])}</p>'
             f'<p>{authors_html(paper)}{note}</p><p>{escape(paper["venue"])}</p><p class="paper-links">{links}</p></aside>')
 

@@ -1,4 +1,4 @@
-// Phone menu, one quiet pass of signals through the CAST figure, the blog's topic filter and its copy button.
+// Phone menu, the motion of the two rings, the blog's topic filter and its copy button.
 (() => {
   'use strict';
   const menu = document.querySelector('.menu-toggle');
@@ -16,13 +16,37 @@
     });
   }
 
-  // The signals run once, when the figure first comes into view, and then the figure stays still.
-  const figure = document.querySelector('.cast');
-  if (figure && 'IntersectionObserver' in window) {
-    const seen = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) { figure.classList.add('is-seen'); seen.disconnect(); }
-    }, {threshold: .6});
-    seen.observe(figure);
+  // The two rings of the home page move while they are on screen, and a small button in each pauses both.
+  // They stay still for visitors whose system asks for less motion.
+  const rings = [...document.querySelectorAll('.ring')];
+  if (rings.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const onScreen = new Set();
+    let stopped = false;
+    const play = () => rings.forEach(ring => ring.classList.toggle('is-paused', stopped || !onScreen.has(ring)));
+    const buttons = rings.map(ring => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ring-pause';
+      button.addEventListener('click', () => { stopped = !stopped; label(); play(); });
+      ring.after(button);
+      return button;
+    });
+    const label = () => buttons.forEach(button => {
+      button.setAttribute('aria-label', stopped ? 'Play the moving figures' : 'Pause the moving figures');
+      button.title = stopped ? 'Play' : 'Pause';
+      button.innerHTML = `<svg viewBox="0 0 14 14" aria-hidden="true"><path d="${stopped ? 'M3 1l9 6-9 6z' : 'M2 1h3.500v12H2zM8.500 1H12v12H8.500z'}"/></svg>`;
+    });
+    const watch = new IntersectionObserver(entries => {
+      entries.forEach(({target, intersectionRatio}) => {
+        if (intersectionRatio < .3) { onScreen.delete(target); return; }
+        onScreen.add(target);
+        target.classList.add('is-moving');
+      });
+      play();
+    }, {threshold: .3});
+    label();
+    play();
+    rings.forEach(ring => watch.observe(ring));
   }
 
   // Topic filter on the blog list

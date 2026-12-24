@@ -25,9 +25,9 @@ The repository is named `Mishrakshitij.github.io` to serve the account root. Git
 | `.github/workflows/rebuild-pages.yml` | Rebuilds them and the CV on GitHub after the data, CV source, or shared header changes |
 | `cv/` | LaTeX source of the public CV; see `cv/README.md` |
 | `scripts/build_cv.py` | Regenerates the CV's publication lists from `data/publications.json` and compiles the CV |
-| `scripts/cast_figure.py` | Draws the CAST figure on the home page and in the share image |
+| `scripts/cast_figure.py` | Draws the two rings of the home page (CAST and curiosity), the symbol in the menu bar, and the figure in the share image |
 | `styles.css` | All styles; colors and fonts are at the top |
-| `script.js` | Phone menu, the single pass of signals through the CAST figure, blog topic filter, copy button |
+| `script.js` | Phone menu, the motion of the two rings, blog topic filter, copy button |
 | `publications.js` | Year ordering, venue filters, and publication search |
 | `assets/fonts/` | Source Serif 4, Source Sans 3 and, for the Sanskrit line, Tiro Devanagari Sanskrit, with their open licenses |
 | `assets/kshitij-mishra.png` | Portrait, original; the pages use the two smaller `.webp` copies made from it |
