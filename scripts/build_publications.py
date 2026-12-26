@@ -41,10 +41,12 @@ def validate(records):
             seen.add(pub['id'])
         if pub.get('year') and not (isinstance(pub['year'], int) and 1900 < pub['year'] < 2100):
             problems.append(f'{where}: year must be a number such as 2026, without quotes')
-        if pub.get('kind') and pub['kind'] not in KINDS:
-            problems.append(f'{where}: kind must be one of: {", ".join(KINDS)}')
-        if pub.get('status') and pub['status'] not in {'published', 'accepted'}:
-            problems.append(f'{where}: status must be "published" or "accepted"; work under review stays off the site')
+        if pub.get('kind') and pub['kind'] not in {*KINDS, 'preprint'}:
+            problems.append(f'{where}: kind must be one of: {", ".join(KINDS)}, preprint')
+        if pub.get('status') and pub['status'] not in {'published', 'accepted', 'preprint'}:
+            problems.append(f'{where}: status must be "published" or "accepted", or "preprint" for a paper that only a blog post uses')
+        if (pub.get('kind') == 'preprint') != (pub.get('status') == 'preprint'):
+            problems.append(f'{where}: a preprint has "preprint" as its kind and as its status')
         if pub.get('authors'):
             if not all(isinstance(a, dict) and a.get('name') for a in pub['authors']):
                 problems.append(f'{where}: write each author as {{"name": "..."}}')
@@ -88,13 +90,16 @@ def explaining_posts():
 
 
 def load_records():
-    """Read and validate data/publications.json; the CV builder shares this."""
+    """The accepted and published papers in data/publications.json; the CV builder shares this.
+
+    A preprint stays out of the publications page, the home page and the CV. Its record serves the blog post about it.
+    """
     try:
         records = json.loads((ROOT / 'data/publications.json').read_text(encoding='utf-8'))
     except json.JSONDecodeError as error:
         raise SystemExit(f'data/publications.json is not valid JSON: {error}')
     validate(records)
-    return records
+    return [pub for pub in records if pub['kind'] != 'preprint']
 
 
 def authors_html(pub):

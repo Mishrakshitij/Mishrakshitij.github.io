@@ -82,7 +82,8 @@ Everything on the publications page is computed from the records: the total, the
 
 - `id`: lowercase letters, digits, and hyphens; it becomes the paper's anchor, e.g. `publications.html#probe`.
 - `venue`: the exact venue as cited, e.g. `NeurIPS 2026`, `Findings of EMNLP 2026`, or a journal name. The tag is the venue without its year (`NeurIPS`); set `venueGroup` to choose a different tag, e.g. a journal abbreviation such as `IEEE TCSS`.
-- `kind`: `conference`, `journal`, or `workshop`. `status`: `published` or `accepted`; accepted papers are marked "To appear" until you set them to `published`, and work under review stays off the site.
+- `kind`: `conference`, `journal`, or `workshop`. `status`: `published` or `accepted`; accepted papers are marked "To appear" until you set them to `published`.
+- A paper that is only on arXiv gets `"kind": "preprint"`, `"status": "preprint"` and a venue such as `Preprint, arXiv 2026`. Only the blog post that explains it uses the record: the paper box and the citation. The publications page, the home page and the CV leave it out until you change these three fields to the venue that accepted it.
 - `first` marks the first listed author; `coFirst` marks explicitly documented equal contributions. Both default to false.
 - Optional: `summary` (one plain sentence, shown under the title), `metadata` (journal volume and pages), `url` (paper link), `code` (repository link), `cvLabel` (a short journal name for the CV's left column, e.g. `Neurocomp.`), `cite` (what the official record adds to the citation, e.g. `{"pages": "89173--89192", "volume": "306", "publisher": "PMLR"}`).
 

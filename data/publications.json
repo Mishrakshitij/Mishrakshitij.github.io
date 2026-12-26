@@ -1,5 +1,39 @@
 [
   {
+    "id": "auditplan",
+    "title": "AUDITPLAN: Commit, Then Answer for Auditable Safety Alignment",
+    "summary": "Lets a model note down what a request is before it answers, and gives a safe reply full points only when that note is right.",
+    "year": 2026,
+    "venue": "Preprint, arXiv 2026",
+    "venueGroup": "arXiv",
+    "kind": "preprint",
+    "status": "preprint",
+    "authors": [
+      {
+        "name": "Sai Sri Pushpa Jampani",
+        "coFirst": false,
+        "first": true
+      },
+      {
+        "name": "Kshitij Mishra",
+        "coFirst": false,
+        "first": false
+      },
+      {
+        "name": "Asif Ekbal",
+        "coFirst": false,
+        "first": false
+      }
+    ],
+    "url": "https://arxiv.org/abs/2609.19325",
+    "code": null,
+    "cite": {
+      "eprint": "2609.19325",
+      "archivePrefix": "arXiv",
+      "primaryClass": "cs.CR"
+    }
+  },
+  {
     "id": "selection-not-learning",
     "title": "Selection Is Not Learning: Choosing Model Futures",
     "summary": "Shows how a model that trains itself can test each update, keep only those that help, and still reuse good solutions from the rest.",

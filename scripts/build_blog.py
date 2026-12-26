@@ -217,7 +217,9 @@ def paper_box(paper, prefix):
     """The paper that a post explains: title, authors, venue and links."""
     from build_publications import authors_html, links_html
     note = ' <span>* Equal contribution</span>' if '*' in authors_html(paper) else ''
-    links = links_html({**paper, 'post': None}) + f'<a href="{prefix}publications.html#{escape(paper["id"])}">In publications</a>'
+    links = links_html({**paper, 'post': None})
+    if paper['kind'] != 'preprint':
+        links += f'<a href="{prefix}publications.html#{escape(paper["id"])}">In publications</a>'
     return (f'<aside class="paper-box" aria-label="The paper"><p class="paper-box-label">The paper</p><p class="paper-box-title">{escape(paper["title"])}</p>'
             f'<p>{authors_html(paper)}{note}</p><p>{escape(paper["venue"])}</p><p class="paper-links">{links}</p></aside>')
 
@@ -238,7 +240,9 @@ def paper_citation(paper):
     """The explained paper in BibTeX, with all its authors in their order."""
     venue = re.sub(r'\s*\d{4}$', '', paper['venue'])
     short = venue.removeprefix('Findings of ')
-    if paper['kind'] == 'journal':
+    if paper['kind'] == 'preprint':
+        kind, place = 'misc', {}
+    elif paper['kind'] == 'journal':
         kind, place = 'article', {'journal': venue}
     elif venue != short:
         kind, place = 'inproceedings', {'booktitle': f'Findings of the Association for Computational Linguistics: {short} {paper["year"]}'}
@@ -247,11 +251,12 @@ def paper_citation(paper):
     names = [a['name'].rsplit(' ', 1) for a in paper['authors']]
     # braces keep the capitals inside names such as CoRe or LLM, whatever the citation style does to a title
     title = re.sub(r'[^\s:,]+', lambda m: f'{{{m[0]}}}' if any(re.search(r'.[A-Z]', part) for part in m[0].split('-')) else m[0], paper['title'])
-    fields = {'title': bibtex_text(title), 'author': ' and\n               '.join(bibtex_text(', '.join(reversed(name))) for name in names), **place,
+    fields = {'title': bibtex_text(title), 'author': ' and\n'.join(bibtex_text(', '.join(reversed(name))) for name in names), **place,
               'series': None, 'volume': None, 'pages': None, 'year': paper['year'], 'publisher': None, 'doi': None, 'url': paper.get('url')}
     fields.update(paper.get('cite') or {})
     plain = unicodedata.normalize('NFKD', f'{names[0][-1]}{paper["year"]}{paper["title"].split()[0]}').lower()
-    lines = ',\n'.join(f'  {name:<9} = {{{value}}}' for name, value in fields.items() if value)
+    width = max(9, *(len(name) for name, value in fields.items() if value))
+    lines = ',\n'.join(f'  {name:<{width}} = {{' + str(value).replace('\n', '\n' + ' ' * (width + 6)) + '}' for name, value in fields.items() if value)
     return f'@{kind}{{{re.sub("[^a-z0-9]", "", plain)},\n{lines}\n}}'
 
 
